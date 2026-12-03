@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# 就地改写留下的备份与运行产物
+*.bak
+*.bak-*
+.variant.lock.json
+*_figures/
+
+# 编辑器
+.idea/
+.vscode/
+.DS_Store

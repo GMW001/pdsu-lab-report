@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>四、实验设计方案 —— 模板</title>
+<!--
+  数据结构实验报告 · 第四节「实验设计方案」模板
+  ─────────────────────────────────────────────
+  用法：
+  1. 复制本文件，改名为与实验对应（如 实验四_设计方案.html）。
+  2. 把灰色的 .hint 提示文字替换成实际内容，替换完把该段落整行删掉。这些提示带 class="hint"，
+     屏幕可见，打印与导出 PDF 时自动隐藏，不会出现在纸面上。
+  3. 有几个子实验就留几个 section.exp 区块，多余的直接删掉。
+  4. 样式与字号已按报告格式调好，不要改 CSS，除非整份报告统一调整。
+  硬规则：
+  - 代码块、示意图不加底色、不加边框、不加左侧竖线，层次只靠等宽字体与缩进。
+  - 设计思想默认（变体 B / C）是连续一整段，不拆多段、不分点；
+    抽到变体 A（条目式）时改成 （1）（2）（3）分条、每条「小标题：说明」。
+  - 代码块内的 4 空格缩进要保留。
+  变体：差异见 references/variants/README.md，先按 .variant.lock.json 选定变体，
+  再决定整段还是分条，不要混用两套写法。
+-->
+<style>
+  :root{
+    --ink:#1a1a1a;
+    --hint:#9a9a9a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:#e6e6e2;
+    font-family:"Times New Roman","SimSun","Songti SC",serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    width:210mm; min-height:297mm;
+    margin:10mm auto; padding:25mm 22mm;
+    background:#fff;
+    box-shadow:0 2px 14px rgba(0,0,0,.13);
+  }
+  p{margin:0 0 6pt; font-size:10.5pt; line-height:20pt; text-align:left;}
+  h1{
+    font-family:"Times New Roman","SimHei","Heiti SC",sans-serif;
+    font-size:13pt; font-weight:700; line-height:20pt;
+    margin:0 0 10pt;
+  }
+  h2{
+    font-family:"Times New Roman","SimHei","Heiti SC",sans-serif;
+    font-size:11.5pt; font-weight:700; line-height:20pt;
+    margin:0 0 8pt;
+  }
+  h3{
+    font-family:"Times New Roman","SimHei","Heiti SC",sans-serif;
+    font-size:10.5pt; font-weight:700; line-height:20pt;
+    margin:12pt 0 4pt;
+  }
+  pre{
+    margin:6pt 0 10pt;
+    padding:0;
+    background:none;
+    border:none;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:8.8pt;
+    line-height:14.5pt;
+    white-space:pre;
+    tab-size:4;
+  }
+  code{
+    font-family:Consolas,"Courier New",monospace;
+    font-size:9.5pt;
+    background:none;
+    padding:0;
+  }
+  p.num{font-size:10.5pt; line-height:20pt; margin:0 0 4pt;}
+  /* 填写提示：屏幕可见，打印隐藏 */
+  p.hint{
+    font-size:9pt; line-height:16pt; color:var(--hint);
+    font-style:italic; margin:0 0 8pt;
+  }
+  @media print{
+    body{background:#fff;}
+    .page{width:auto; min-height:0; margin:0; padding:0; box-shadow:none;}
+    p.hint{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>四、实验设计方案</h1>
+
+  <section class="exp">
+    <h2>实验一</h2>
+
+    <h3>1. 设计思想</h3>
+    <p class="hint">［默认（变体 B / C）：连续一整段，150–250 字，不拆多段、不分点；段内顺序：用什么存、为什么 → 本实验的算法怎么做 → 通过该实验理解到什么。变体 A：改成 （1）小标题：说明 （2）… 分条。］</p>
+    <p>本实验基于……</p>
+
+    <h3>2. 算法描述</h3>
+    <p>存储结构：</p>
+    <p class="hint">［贴结构体定义，保留 4 空格缩进。多个结构体之间空一行。］</p>
+<pre>typedef struct{
+    int row,col,val;
+}Triple;
+
+typedef struct{
+    Triple data[MAXSIZE];
+    int mu,nu,tu;
+}TSMatrix;</pre>
+
+    <p class="hint">［编号后不加空格，一条讲一件事：先说做什么，再说怎么做，最后交代边界。单运算实验写 5 条左右。］</p>
+    <p class="num">1.函数名：做什么，怎么做，边界条件。</p>
+    <p class="num">2.……</p>
+    <p class="num">3.……</p>
+
+    <h3>3. 实验步骤</h3>
+    <p class="hint">［按「建文件 → 定义结构 → 写函数 → 造数据 → 调用验证 → 排错」推进，最后一步落在可验收的动作上。］</p>
+    <p class="num">1.在 exp1-4.cpp 中定义……</p>
+    <p class="num">2.编写……函数。</p>
+    <p class="num">3.初始化给定数据，调用创建函数生成三元组。</p>
+    <p class="num">4.调用……函数，得到结果。</p>
+    <p class="num">5.输出……结果，对照手工计算结果核对。</p>
+    <p class="num">6.调试代码，重点检查……。</p>
+
+    <h3>4. 开发流程</h3>
+    <p class="hint">［一行箭头链，不换行、不分点，以句号结尾。］</p>
+    <p class="num">定义存储结构 → 实现创建函数 → 编写核心算法 → 编写输出函数 → 导入测试数据 → 调用运算函数 → 输出结果，验证正确性。</p>
+  </section>
+
+  <section class="exp">
+    <h2>实验二</h2>
+    <p class="hint">［结构同实验一，直接复制上一节改写。每个子实验都是「实验N + 四个小节」，不嵌套、不升级编号。］</p>
+
+    <h3>1. 设计思想</h3>
+    <p>……</p>
+
+    <h3>2. 算法描述</h3>
+    <p>存储结构：</p>
+<pre>…</pre>
+    <p class="num">1.……</p>
+
+    <h3>3. 实验步骤</h3>
+    <p class="num">1.……</p>
+
+    <h3>4. 开发流程</h3>
+    <p class="num">…… → …… → ……。</p>
+  </section>
+
+  <section class="exp">
+    <h2>实验三</h2>
+    <p class="hint">［同上。不需要的子实验整段删除。］</p>
+
+    <h3>1. 设计思想</h3>
+    <p>……</p>
+
+    <h3>2. 算法描述</h3>
+    <p>存储结构：</p>
+<pre>…</pre>
+    <p class="num">1.……</p>
+
+    <h3>3. 实验步骤</h3>
+    <p class="num">1.……</p>
+
+    <h3>4. 开发流程</h3>
+    <p class="num">…… → …… → ……。</p>
+  </section>
+
+</div>
+</body>
+</html>

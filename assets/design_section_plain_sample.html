@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>实验二 稀疏矩阵的普通转置</title>
+<style>
+  :root{
+    --ink:#1a1a1a;
+    --rule:#000;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:#e6e6e2;
+    font-family:"Times New Roman","SimSun","Songti SC",serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    width:210mm; min-height:297mm;
+    margin:10mm auto; padding:25mm 22mm;
+    background:#fff;
+    box-shadow:0 2px 14px rgba(0,0,0,.13);
+  }
+  p{margin:0 0 6pt; font-size:10.5pt; line-height:20pt; text-align:left;}
+  h1{
+    font-family:"Times New Roman","SimHei","Heiti SC",sans-serif;
+    font-size:13pt; font-weight:700; line-height:20pt;
+    margin:0 0 10pt;
+  }
+  h2{
+    font-family:"Times New Roman","SimHei","Heiti SC",sans-serif;
+    font-size:11.5pt; font-weight:700; line-height:20pt;
+    margin:0 0 8pt;
+  }
+  h3{
+    font-family:"Times New Roman","SimHei","Heiti SC",sans-serif;
+    font-size:10.5pt; font-weight:700; line-height:20pt;
+    margin:12pt 0 4pt;
+  }
+  pre{
+    margin:6pt 0 10pt;
+    padding:0;
+    background:none;
+    border:none;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:8.8pt;
+    line-height:14.5pt;
+    white-space:pre;
+    tab-size:4;
+  }
+  code{
+    font-family:Consolas,"Courier New",monospace;
+    font-size:9.5pt;
+    background:none;
+    padding:0;
+  }
+  p.num{font-size:10.5pt; line-height:20pt; margin:0 0 4pt;}
+  @media print{
+    body{background:#fff;}
+    .page{width:auto; min-height:0; margin:0; padding:0; box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>四、实验设计方案</h1>
+  <h2>实验二</h2>
+
+  <h3>1. 设计思想</h3>
+  <p>本实验基于三元组顺序表压缩存储稀疏矩阵，实现稀疏矩阵的普通转置操作。稀疏矩阵采用三元组只保存非零元素，减少零元素带来的空间浪费。矩阵转置的本质是交换每个非零元素的行号与列号，同时保证转置后的三元组仍然按行优先有序存放。普通转置算法按原矩阵的列依次扫描，取出该列所有非零元素，交换行列信息后存入新三元组，以此得到有序的转置矩阵。通过该实验理解压缩存储下矩阵转置的实现思路，体会三元组存储和二维数组直接转置的区别。</p>
+
+  <h3>2. 算法描述</h3>
+  <p>存储结构：</p>
+<pre>typedef struct{
+    int row,col,val;
+}Triple;
+
+typedef struct{
+    Triple data[MAXSIZE];
+    int mu,nu,tu;
+}TSMatrix;</pre>
+
+  <p class="num">1.普通转置函数：转置矩阵的总行数等于原矩阵的总列数，总列数等于原矩阵的总行数，非零元个数不变。</p>
+  <p class="num">2.依次遍历原矩阵每一列，在三元组表中查找列号等于当前遍历列的非零元素。</p>
+  <p class="num">3.将找到元素的行、列交换，数值保持不变，存入转置矩阵的三元组数组。</p>
+  <p class="num">4.遍历完成后，转置矩阵三元组自动满足行优先顺序。</p>
+  <p class="num">5.打印函数输出转置后的三元组信息，验证转置结果。</p>
+
+  <h3>3. 实验步骤</h3>
+  <p class="num">1.在 exp1-4.cpp 中定义三元组相关结构体，编写由二维数组生成三元组的函数。</p>
+  <p class="num">2.编写普通转置函数 TransposeTSMatrix 以及三元组打印函数。</p>
+  <p class="num">3.初始化给定稀疏矩阵 a 对应的二维数组，调用创建函数生成三元组 a。</p>
+  <p class="num">4.调用转置函数，得到转置后的三元组 at。</p>
+  <p class="num">5.输出原矩阵 a 的三元组与转置矩阵 at 的三元组，对照手工计算结果核对。</p>
+  <p class="num">6.调试代码，重点检查行列编号、遍历顺序，保证转置后三元组有序。</p>
+
+  <h3>4. 开发流程</h3>
+  <p class="num">定义三元组存储结构 → 实现稀疏矩阵创建函数 → 编写普通转置算法 → 编写三元组打印函数 → 导入测试矩阵生成三元组 → 调用转置函数得到转置矩阵 → 输出三元组结果，验证正确性。</p>
+
+</div>
+</body>
+</html>

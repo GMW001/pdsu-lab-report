@@ -1,0 +1,20 @@
+{
+  "id": "A",
+  "label": "条目式",
+  "description": "设计思想（1）（2）（3）分条、每条「小标题：说明」；算法描述同样（1）（2）分条；实验步骤（1）…；开发流程一行箭头链。",
+  "format_locked": true,
+  "design_section": {
+    "design_idea": "paren_bullets",
+    "algo_desc": "paren_bullets",
+    "steps": "paren_numbered",
+    "flow": "arrow"
+  },
+  "summary": {
+    "structure": "paren_two_level",
+    "blocks": ["实验收获与心得", "注意事项", "存在问题与解决方法", "改进建议"]
+  },
+  "appendix": {
+    "order": "code_then_figure"
+  },
+  "code_naming": "classic"
+}

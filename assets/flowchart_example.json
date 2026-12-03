@@ -1,0 +1,23 @@
+{
+  "title": "",
+  "width": 470,
+  "height": 560,
+  "nodes": [
+    {"id": "start",  "text": "开始",      "shape": "terminal",  "x": 200, "y": 55},
+    {"id": "input",  "text": "输入 N",    "shape": "io",        "x": 200, "y": 135},
+    {"id": "check",  "text": "N > 0 ?",   "shape": "decision",  "x": 200, "y": 230},
+    {"id": "sum",    "text": "S = S + N", "shape": "process",   "x": 200, "y": 335},
+    {"id": "dec",    "text": "N = N - 1", "shape": "process",   "x": 200, "y": 415},
+    {"id": "output", "text": "输出 S",    "shape": "io",        "x": 370, "y": 335},
+    {"id": "end",    "text": "结束",      "shape": "terminal",  "x": 200, "y": 505}
+  ],
+  "edges": [
+    {"from": "start",  "to": "input"},
+    {"from": "input",  "to": "check"},
+    {"from": "check",  "to": "sum",    "rule": "down",          "label": "是"},
+    {"from": "check",  "to": "output", "rule": "right_out",     "label": "否"},
+    {"from": "sum",    "to": "dec"},
+    {"from": "dec",    "to": "check",  "rule": "left_loop"},
+    {"from": "output", "to": "end",    "rule": "down_left_down"}
+  ]
+}

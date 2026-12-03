@@ -1,0 +1,21 @@
+{
+  "id": "B",
+  "label": "整段式",
+  "description": "设计思想一整段；算法描述先贴存储结构代码、再按函数分点（函数名：说明）；实验步骤（1）…；开发流程一行箭头链。",
+  "format_locked": true,
+  "design_section": {
+    "design_idea": "paragraph",
+    "algo_desc": "code_then_points",
+    "steps": "paren_numbered",
+    "flow": "arrow"
+  },
+  "summary": {
+    "structure": "overview_bullets",
+    "blocks": ["实验收获与心得", "注意事项", "存在问题与解决方法", "改进建议"]
+  },
+  "appendix": {
+    "order": "code_then_figure",
+    "note": "固定顺序，不随变体变化：图只能插在该小节源码之后（见 appendix-spec.md §一）"
+  },
+  "code_naming": "camel"
+}

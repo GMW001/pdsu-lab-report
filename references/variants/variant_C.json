@@ -1,0 +1,20 @@
+{
+  "id": "C",
+  "label": "混合式",
+  "description": "设计思想整段；算法描述（1）（2）分条但不写小标题、每条一段完整说明；实验步骤（1）…；开发流程分阶段箭头（准备 / 实现 / 验证 三行）。",
+  "format_locked": true,
+  "design_section": {
+    "design_idea": "paragraph",
+    "algo_desc": "paren_bullets_plain",
+    "steps": "paren_numbered",
+    "flow": "grouped_arrow"
+  },
+  "summary": {
+    "structure": "blocks",
+    "blocks": ["实验收获与心得", "注意事项", "存在问题与解决方法", "改进建议"]
+  },
+  "appendix": {
+    "order": "code_then_figure"
+  },
+  "code_naming": "snake"
+}
