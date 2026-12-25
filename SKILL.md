@@ -1,8 +1,8 @@
 ---
 name: dsa-lab-report
-description: 数据结构实验报告的内容生成与格式化 Skill。按六阶段流水线工作 - ①了解实验任务与模板要求 ②依题目要求生成实验代码 ③撰写实验设计方案（实验步骤、设计思想、算法描述、开发流程）④把源码与标准程序流程图填入第七项附录 ⑤生成并填充实验小结（收获、心得体会、注意事项、存在问题及解决办法、建议）⑥去 AI 痕迹并检查格式错误。流程图可导出 SVG、高清 PNG 与原生可编辑 PPTX。产出与模板逐格一致、正文符合宋体五号固定 20 磅规范的 Word。当用户要求写或生成数据结构实验报告、按模板补全实验设计方案或实验小结、生成实验代码与流程图、给附录加流程图、把流程图导出成 PPT/PPTX/PNG/SVG、去 AI 痕迹、检查报告格式错误时使用。**不适用于**课程设计报告、毕业论文、实习报告或其他课程的实验报告（模板只对应数据结构实验 1-4）；「去 AI 痕迹」只清理 ·、emoji、弯引号等格式符号，不改写措辞，也不提供规避查重或 AIGC 检测的功能。
+description: 数据结构实验报告的内容生成与格式化 Skill。按七阶段流水线工作 - ①了解实验任务与模板要求 ②依题目要求生成实验代码 ③撰写实验设计方案（实验步骤、设计思想、算法描述、开发流程）④把源码与标准程序流程图填入第七项附录 ⑤把真实运行截图按子实验填入第五节实验结果 ⑥生成并填充实验小结（收获、心得体会、注意事项、存在问题及解决办法、建议）⑦去 AI 痕迹并检查格式错误。流程图可导出 SVG、高清 PNG 与原生可编辑 PPTX；Windows + Code::Blocks 环境可生成「左代码 + 右运行结果」紧凑截图。产出与模板逐格一致、正文符合宋体五号固定 20 磅规范的 Word。当用户要求写或生成数据结构实验报告、按模板补全实验设计方案或实验小结、给实验结果补运行截图或用 Code::Blocks 跑一遍并截图、生成实验代码与流程图、给附录加流程图、把流程图导出成 PPT/PPTX/PNG/SVG、去 AI 痕迹、检查报告格式错误时使用。**不适用于**课程设计报告、毕业论文、实习报告或其他课程的实验报告（模板只对应数据结构实验 1-4）；「去 AI 痕迹」只清理 ·、emoji、弯引号等格式符号，不改写措辞，也不提供规避查重或 AIGC 检测的功能。
 agent_created: true
-version: "1.3.30"
+version: "1.3.31"
 license: MIT
 ---
 
@@ -13,11 +13,11 @@ license: MIT
 - 展示名：数据结构实验报告生成
 - 内部名：`dsa-lab-report`
 - 头像风格：蓝色文档 + 表格线稿（本 Skill 不分发图片资产，仅记录风格约定）
-- 定位：六阶段内容生成流水线（了解任务、生成代码、填写实验设计方案、填写第七项附录的代码与流程图、生成并填充实验小结、去 AI 痕迹与格式校验），产出可直接提交的 Word。
+- 定位：七阶段内容生成流水线（了解任务、生成代码、填写实验设计方案、填写第七项附录的代码与流程图、把真实运行截图填入第五节实验结果、生成并填充实验小结、去 AI 痕迹与格式校验），产出可直接提交的 Word。
 
 ## 用途
 
-按用户给的实验任务，逐节创作代码、实验设计方案、附录源码与流程图、实验小结，再统一填入从 golden 样本脱敏得到的 Word 基底，生成格式与模板逐格一致、且经过去 AI 痕迹与格式校验的实验报告。
+按用户给的实验任务，逐节创作代码、实验设计方案、附录源码与流程图、第五节的真实运行截图、实验小结，再统一填入从 golden 样本脱敏得到的 Word 基底，生成格式与模板逐格一致、且经过去 AI 痕迹与格式校验的实验报告。
 
 基底 `assets/report_base.docx` 来自 `<golden-sample>.docx`，只把 20 个可变单元格替换为 `{{字段名}}`。因此：
 
@@ -25,7 +25,7 @@ license: MIT
 - 表格几何、边框、行高、字体、加粗标题段、模板提示语全部保留。
 - `--verify` 会逐字节比对这些非正文部件，输出 `preserved=OK` 才算通过。
 
-格式「一模一样」由基底保证；正文内容由前五步创作，脚本只负责逐格填充、清洗与校验。
+格式「一模一样」由基底保证；正文内容由前六步创作（第五节是真实运行结果的装配，不是代写），脚本只负责逐格填充、清洗与校验。
 
 **唯一例外（1.2.0 起，1.3.2 补齐）**：正文段落会被强制套用排版规范（中文宋体 / 西文 Times New Roman / 五号 / 行距固定值 20 磅 / 段前 0 行段后 0 行 / 左对齐 / 大纲级别正文文本 / 从左向右 / 文本前后缩进 0 字符 / 首行缩进 2 字符 / 与网格对齐且自动调整右缩进）。原因是 golden 样本各节的正文格式本身是混搭的（小四宋体、微软雅黑、`line=312 auto`、段前后 100 twips 混用），并不统一符合该规范。表头 5 行、各节标题段、表格几何与行高仍与样本逐格一致。需要 100% 样本原样时用 `--no-typography`。详见 `references/format-spec.md`。
 
@@ -38,13 +38,15 @@ license: MIT
 - "生成实验 1-4 的报告 Word"
 - "帮我把项目卡变成实验报告"
 - "给报告加一张标准流程图 / 画流程图"
+- "给实验结果补上运行截图 / 用 Code::Blocks 跑一遍并截图"
+- "实验结果那一节只留小标题和截图，别写文字"
 - "正文按宋体、Times New Roman、五号、固定值 20 磅排版"
 - "段前 0 行段后 0 行，检查排版是否合格"
 - "首行缩进 2 字符 / 大纲级别正文文本 / 从左向右 / 文本前后 0 字符"
 
-## 工作流（第 0 步选变体 + 六阶段，严格按序执行）
+## 工作流（第 0 步选变体 + 七阶段，严格按序执行）
 
-本 Skill 只做下面这六件事。前五步负责**创作正文内容**，第六步负责**去 AI 痕迹与校验**；所有内容统一写进 `data.json` 的对应字段，最后由 `build_report.py` 一次性逐格填入 Word 基底。不额外收集与任务无关的信息，不改动基底与格式规范。
+本 Skill 只做下面这七件事。前六步负责**创作/装配正文内容**，第七步负责**去 AI 痕迹与校验**；所有内容统一写进 `data.json` 的对应字段，最后由 `build_report.py` 一次性逐格填入 Word 基底。不额外收集与任务无关的信息，不改动基底与格式规范。
 
 **共用数据通道**：`data.json` 为 UTF-8 JSON，**只需 6 个正文字段**：`一_实验目的及要求`、`二_实验内容`、`四_实验设计方案`、`五_实验结果`、`六_实验小结`、`附录`（**三、实验设备与环境由用户自行填写，skill 不写入**，1.3.8 起）。大节字段用 `\n` 分行，**首行必须逐字照抄用户模板对应节的标题**（含括号里的要求文字）。字段与单元格的对应关系：四 = `四_实验设计方案`、六 = `六_实验小结`、七 = `附录`（表 3 行 1 格 1）。逐格规格见 `references/format-spec.md`。
 
@@ -95,7 +97,7 @@ python "<skill-dir>/scripts/diversify.py" --text data.json --seed 42 --out data_
 ### 第 1 步 · 了解任务
 
 - 读用户给的实验任务书或模板（`.doc`、`.docx` 或文字），提取：实验目的、题目原文、需实现的程序清单、给定数据（矩阵 / 边集 / 图）、运行环境。
-- 逐字记下四、六、七节标题括号里的**要求清单**，它们是第 3、4、5 步的验收标准，不得漏项。
+- 逐字记下四、五、六、七节标题括号里的**要求清单**，它们是第 3～6 步的验收标准，不得漏项。
 - 拿到新的学校模板时，**先扫槽位再决定**：`python "<skill-dir>/scripts/build_report.py" --inspect --docx <用户模板>.docx`（加 `--json` 出机器可读版）。它会打印 `tables=… rows=… structure_matches_builtin=…` 与每个单元格的 `表/行/格`、内置 key、合并跨度、文字长度，据此判断是直接用内置映射，还是要先 `--sanitize` 建临时基底。
 - 比对模板表格结构与内置字段映射；结构不同时以用户模板为临时基底：`python "<skill-dir>/scripts/build_report.py" --sanitize --sample <用户模板>.docx --out <临时基底>.docx`，后续 `--build` 与 `--verify` 都带 `--base <临时基底>.docx`。**不覆盖** `assets/report_base.docx`。
 - 红线：题目没给的数据不臆测；**姓名、学号、班级、成绩、日期等表单信息一律不填**，占位符清成空白后交用户自行填写，不读、不写、不沿用样本里的他人姓名学号；五、实验结果不得编造真实运行输出。
@@ -157,7 +159,31 @@ python "<skill-dir>/scripts/build_appendix.py" --manifest 附录清单.json --ou
 - **VML 路径已弃用**：`build_report.py --flowchart` 与 `flowchart.py --embed` 仍能跑（兼容旧命令），但会打印 `[deprecated]` 警告——VML 在 WPS / 部分预览器里会退化成一行文字。新流程一律用 `make_report.py --figure` 或 `embed_png.py`。
 - 第 1 步若用了临时基底，`--base <临时基底>.docx` 同样要带上。出图不需要 Graphviz（`--svg` 供目视核对，`--dot` 只作源码留档）。
 
-### 第 5 步 · 生成并填充实验小结（六）
+### 第 5 步 · 填写实验结果（五）：小标题 + 真实运行截图
+
+完整规范见 `references/result-section.md`，**动手前先读**。要点：
+
+- **这一节是装配任务，不是写作任务**：写进 `五_实验结果` 字段；首行逐字照抄模板的「五、实验结果（包括设计效果、测试数据、运行结果等）」。
+- **默认只写两样东西**：各子实验的小标题（`实验一`/`实验二`/`实验三`，与四、附录一致）＋ 该实验的运行截图。**不写任何描述文字**——不写「运行结果截图如下。」「依次与元素 … 比较」等引导语或结果摘要；括号里的「设计效果、测试数据、运行结果」是范围说明，不是四个必写小标题。用户明确要求写文字时才写，且只能依据真实运行输出，**不得编造**（第 1 步红线）。拿不到真实结果就留空并在交付说明里提示用户补。
+- 小标题下可挂多张截图（一程序一张），图片嵌入型、独占一行居中；不写图注、不写文件名。`data.json` 里不要写图片标记，只有标题与小标题，例如 `"五、实验结果（包括设计效果、测试数据、运行结果等）\n实验一\n实验二\n实验三"`。
+- **截图规范**：左侧 Code::Blocks 代码编辑器（行号 + 源码），右侧 **Code::Blocks 自带 `cb_console_runner.exe`** 的运行结果窗口（应能看到 `Process returned 0 …` 与 `Press any key to continue.`）；**不要用普通 cmd 窗口冒充**。按内容紧凑裁剪，去掉桌面、工具栏、管理/底部面板与大片空白，只留代码和运行结果。
+- **Windows + Code::Blocks 17 环境（用户要求「用 Code::Blocks 运行并截图」时）**：
+
+```bash
+# ① 源码放到纯 ASCII 路径，编译并采集真实输出（g++ 驱动失败时自动降级 cc1plus→as→ld）
+python "<skill-dir>/scripts/compile_codeblocks.py" --src-dir 源码 --bin-dir bin --input "3-3=data structure and algorithm" exam3-1 exam3-2 3-3
+
+# ② 生成「左代码 + 右运行结果」紧凑并排 PNG（纯 ctypes，无 Pillow 依赖）
+python "<skill-dir>/scripts/capture_results.py" --src-dir C:/path/to/src --bin-dir C:/path/to/bin --out-dir 截图 --job "exam3-1" --job "3-3=data structure and algorithm"
+
+# ③ 以小标题为锚点嵌入第五节，推荐 440pt；可重复同一小标题
+python "<skill-dir>/scripts/embed_png.py" --docx report.docx --cell 五_实验结果 --width 440 --image "实验一=截图/compact_exam3-1.png" --image "实验一=截图/compact_exam3-2.png" --image "实验二=截图/compact_3-3.png" --in-place
+```
+
+  其它环境或用户自己提供截图时，直接跳到 ③。`--src-dir` 必须纯 ASCII（Code::Blocks GUI 在中文路径下打不开文件）；脚本只结束自己启动的 IDE 与控制台进程，不会误杀用户已打开的 Code::Blocks。
+- **验收**：`--verify` 的 `flowchart_images=+N` 会把附录流程图与本节截图一起计入，`N` 应等于两次 `embed_png.py` 的 `--image` 条数之和；`content_coverage` 对本节规则为 `([], 0)`，只写小标题不会触发 FAIL。交付前逐项目视核对 `references/result-section.md` §4 自检清单。
+
+### 第 6 步 · 生成并填充实验小结（六）
 
 - 写进 `六_实验小结` 字段；首行逐字照抄模板的「六、实验小结（包括收获、心得体会、注意事项、存在问题及解决办法、建议等）」。
 - 正文必须**逐项覆盖**括号里的五个维度，缺一不可：
@@ -173,9 +199,9 @@ python "<skill-dir>/scripts/build_appendix.py" --manifest 附录清单.json --ou
   - **体例 B（学生常用体，定稿为两级编号）**：开头一段不带编号的总述，随后四个一级标题 `1. 实验收获与心得` `2. 注意事项` `3. 存在问题与解决方法` `4. 改进建议`（**编号后一个半角空格、末尾不加冒号**），每个标题下用 `（1）（2）…` 全角括号分条、一条一段、段间不空行；第 3、4 节每条以「问题名：」「短标签：」开头。每节 3～7 条，每条 40～110 字。用户说「添加编号」时就是指这一层。若某节只写一整段，则降级为 `1.实验收获与心得：` ＋一段，同一篇里两种粒度不混用。
   - 用户若贴了自己学校的样稿，**以样稿的标题措辞与顺序为准**，但要把样稿里的编号缺失、冒号缺失补齐，不照抄笔误。
 
-### 第 6 步 · 去 AI 痕迹 + 检查格式错误
+### 第 7 步 · 去 AI 痕迹 + 检查格式错误
 
-- **去 AI 痕迹（只清格式符号）**：清的是 `·`、emoji、弯引号、NBSP、成对 `**加粗**` 这类**排版痕迹**，**不改写措辞**，也不是用来规避查重或 AIGC 检测的——措辞质量由第 5 步自己把住。`--build` 默认已在写盘前自动清洗，也可对已有成品补跑：
+- **去 AI 痕迹（只清格式符号）**：清的是 `·`、emoji、弯引号、NBSP、成对 `**加粗**` 这类**排版痕迹**，**不改写措辞**，也不是用来规避查重或 AIGC 检测的——措辞质量由第 6 步自己把住。`--build` 默认已在写盘前自动清洗，也可对已有成品补跑：
 
 ```bash
 python scripts/build_report.py --deai --docx report.docx --backup
@@ -197,7 +223,7 @@ python scripts/build_report.py --verify --docx report.docx
   结构自检（不依赖基底）：`python "<skill-dir>/scripts/build_report.py" --validate --docx report.docx`。旧版本（1.3.15 及更早）生成的报告如果 `--validate` 报「图片写在 a:pic 命名空间」，用 `--fix-namespace --docx 旧报告.docx --backup` 就地修复，查 XML 可解析、content-type 覆盖、关系不悬空、绘图 ID 唯一、图片命名空间正确，输出 `validate=PASS|FAIL`，FAIL 时退出码 1。需要看底层 XML 时用 `--unpack --docx report.docx --out unpacked/`，改完 `--pack --dir unpacked/ --out fixed.docx`（重打包会重新缩进，`preserved` 报 CHANGED 属预期）。
   任一 FAIL 先定位再改：`section_titles=FAIL` 说明某节首行没照抄模板（按提示里的 expected 逐字改 data.json，改完重跑 `--build`）；`typography=FAIL` 用 `python "<skill-dir>/scripts/build_report.py" --apply-typography --docx report.docx` 就地修复；`deai_residual` 有残留用 `--deai` 补跑；改完重跑 `--verify` 直到 `verdict=PASS`。
 
-- 全绿后用 `present_files` 打开 docx（附 `flow.svg`），并说明代码 / 结果是否为用户本人内容、流程图是否经过 Word 目视确认。
+- 全绿后用 `present_files` 打开 docx（附 `flow.svg`），并说明代码 / 结果是否为用户本人内容、流程图是否经过 Word 目视确认、第五节截图是否补齐（未补的明确列出，不用文字冒充）。
 
 ## 更换 golden 样本
 
@@ -225,7 +251,7 @@ python scripts/build_report.py --verify --docx assets/report_base.docx
 ## 安全边界（显式写死）
 
 **不自动删除用户文件、不安装任何依赖、不对外发送消息/邮件、不上传或发布、不提交仓库、不写 `~/.dsh`。**
-只在本机生成 `.docx` / `.svg` / `.gv`；输出路径由用户指定，默认不覆盖已有文件。
+只在本机生成 `.docx` / `.svg` / `.gv` / `.png`；输出路径由用户指定，默认不覆盖已有文件。第 5 步的截图脚本只在用户明确要求时启动本机 Code::Blocks 与控制台进程，且只结束自己启动的进程，不 `taskkill /IM` 误杀用户已打开的 IDE。
 
 ## 工程特性（对齐 RempleXI/word-docx-writer，已逐条核实）
 
@@ -262,8 +288,9 @@ python scripts/build_report.py --verify --docx assets/report_base.docx
 
 ## 版本历史
 
-当前 **1.3.30**（附录源码按带后缀标题正确切段；`--split-title` 默认不改写标题；左回环不再越界；`--split-title`、`--compile-check`；按附录语言自动填三节编程环境；三、实验设备与环境保留标题；自定义基底自动继承原标题；流程图自动扩画布）。完整历史见 `CHANGELOG.md`。
+当前 **1.3.31**（新增「第 5 步 · 填写实验结果（五）」：默认只写子实验小标题 + 真实运行截图、不写描述文字；`references/result-section.md` 完整规范；`compile_codeblocks.py` / `capture_results.py` / `win_capture.py` 三个零依赖脚本支持 Windows + Code::Blocks 17 下编译、采集真实输出并生成「左代码 + 右运行结果」紧凑截图；流水线由六阶段扩为七阶段）。完整历史见 `CHANGELOG.md`。
 
+- **1.3.31**：新增「第 5 步 · 填写实验结果（五）」与 `references/result-section.md`（默认只写小标题 + 截图、用户可指定才写文字、绝不编造运行结果）；新增 `scripts/compile_codeblocks.py`（g++ 驱动失效自动降级 cc1plus→as→ld）、`scripts/capture_results.py`、`scripts/win_capture.py`；description / 定位 / 阶段编号 / 交叉引用 / 资源 / 安全边界同步。
 - **1.3.30**：`compile_check` 按段落提取附录（不再拼成一行），分隔正则支持「实验一 描述（x.cpp）」这类带后缀标题；阶段 47、审计 D-13。
 - **1.3.29**：`--split-title` 默认保留文档原标题，不再自动补成内置样本的「（格式：宋体…）」；需要补全时显式加 `--complete-titles`；阶段 44 更新。
 - **1.3.28**：`fit_canvas()` 对负坐标做平移，`left_loop` 不再画到画布左侧之外；阶段 46。
@@ -290,7 +317,10 @@ python scripts/build_report.py --verify --docx assets/report_base.docx
 - `scripts/flowchart.py`：零依赖标准流程图生成器（`--list-shapes` / `--dot` / `--svg` / `--embed`（**已弃用**，VML）/ `--png` / `--pptx` / `--scale`）。`--png` 与 `--pptx` 转交 `export_figures.py`，只出 SVG 时仍是零依赖。11 种路由规则含 `right_loop_top`（1.3.1+），`connector` 在 SVG / VML 均按圆圈绘制。
 - `scripts/export_figures.py`：把同一份 spec 导出 **SVG / PNG / PPTX**，几何与 Word 里的图逐点一致；PPTX 为原生可编辑图形。可选 `--scale` / `--font` / `--font-size` / `--stroke`。
 - `scripts/build_appendix.py`：按附录规范由清单 JSON 生成附录 Markdown 源文本（HTML 预览需显式 `--out-html`，默认不出），并自检有没有混进「附录（包括作品…）」「运行结果」等规范外文字。
-- `scripts/embed_png.py`：把 PNG 流程图作为真正图片插入 docx 指定单元格（`--docx X --cell 附录 --image 标题前缀=图.png[:宽度pt]`，可重复，`--in-place` 可加 `--backup`），图片为**嵌入型**（inline），插在对应源码之后、下一小节标题之前，默认 280pt，Word/WPS 100% 显示。1.3.13 起走 `atomic_write_package()`，失败不会损坏目标文件；模块入口 `embed_images()` 供 `make_report.py` 复用。
+- `scripts/embed_png.py`：把 PNG 流程图作为真正图片插入 docx 指定单元格（`--docx X --cell 附录 --image 标题前缀=图.png[:宽度pt]`，可重复，`--in-place` 可加 `--backup`），图片为**嵌入型**（inline），插在对应源码之后、下一小节标题之前，默认 280pt，Word/WPS 100% 显示。`--cell 五_实验结果` 同样适用（推荐 `--width 440`）。1.3.13 起走 `atomic_write_package()`，失败不会损坏目标文件；模块入口 `embed_images()` 供 `make_report.py` 复用。
+- `scripts/compile_codeblocks.py`：Windows + Code::Blocks 自带 MinGW 下编译实验源码并采集真实运行输出（`--src-dir` / `--bin-dir` / `--input NAME=TEXT`），`g++` 驱动失效时自动降级 `cc1plus → as → ld`；产出 `<name>.exe` 与 `<name>_output.txt`。
+- `scripts/capture_results.py`：生成「左 Code::Blocks 代码 + 右 `cb_console_runner.exe` 运行结果」紧凑并排 PNG（`--src-dir` 纯 ASCII / `--bin-dir` / `--out-dir` / `--job NAME[=INPUT]` 可重复）；依赖同目录的 `win_capture.py`。
+- `scripts/win_capture.py`：纯 ctypes 截图工具（BitBlt / `PrintWindow(PW_RENDERFULLCONTENT)` + 手写 PNG），零依赖，`capture_results.py` 的底层模块，也可单独 `python win_capture.py out.png` 抓全屏。
 - `serialize_document()`（在 `build_report.py`）：序列化时补回 `mc:Ignorable` 引用的 xmlns 声明，防止 Word 判文件损坏。
 - `scripts/model_diagram/`：内置的流程图渲染器（来自 `flowchart-model-diagram` v1.0.0），提供 PNG/PPTX 输出与文本度量；两处对边标签的向后兼容改动见其 `SOURCE.md`。
 - `assets/report_base.docx`：脱敏后的 golden 基底。
@@ -305,5 +335,6 @@ python scripts/build_report.py --verify --docx assets/report_base.docx
 - `references/sample_fulltext.md`：golden 样本全文。
 - `references/flowchart-standard.md`：GB/T 1526 标准程序流程图规范。
 - `references/appendix-spec.md`：**第七项附录的内容边界与出图规范**——只保留标题/流程图/源码、代码注释政策（每函数一行、4%～8%）、A4 尺寸换算、SVG/PNG/PPTX 三格式用法、交付前自检清单。
+- `references/result-section.md`：**第五节实验结果的内容边界与操作步骤**——默认只写小标题 + 真实运行截图、不写描述文字；左代码右 Code::Blocks 运行结果的截图规范；编译→截图→嵌入→校验四步命令与交付自检清单。
 - `skills/word-flowchart/`：引入的第三方 Skill（MIT，原文 + 来源记录）。
 - `AGENTS.md` / `LICENSE` / `dsh/PLUGIN.md`：工程与合规文件。

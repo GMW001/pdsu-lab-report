@@ -2,6 +2,34 @@
 
 完整变更历史（1.0.0 起）。`SKILL.md` 只保留当前版本摘要，细节都在这里。
 
+## 1.3.31（2026-12-25）
+
+- **流水线由六阶段扩为七阶段**：新增「第 5 步 · 填写实验结果（五）：小标题 + 真实运行截图」，
+  原第 5 步（实验小结）顺延为第 6 步、原第 6 步（去痕与校验）顺延为第 7 步；
+  `description`、定位、用途、触发说法、第 1 步验收清单、交叉引用、资源清单、安全边界同步更新。
+- **第五节内容边界**（新增 `references/result-section.md`）：默认只写各子实验小标题与真实运行截图，
+  **不写任何描述文字**（不写「运行结果截图如下。」、结果摘要、测试数据说明）；用户明确要求写文字时
+  才按真实运行输出如实叙述，绝不编造；截图用 `embed_png.py --cell 五_实验结果 --width 440` 按小标题锚点嵌入。
+  括号里的「设计效果、测试数据、运行结果」是范围说明，不是四个必写小标题（与附录括号同理）。
+- **截图规范**：左侧 Code::Blocks 代码编辑器，右侧 Code::Blocks 自带 `cb_console_runner.exe` 的运行结果窗口
+  （须能看到 `Process returned 0 …` 与 `Press any key to continue.`），**不用普通 cmd 窗口冒充**；
+  按内容紧凑裁剪，去掉桌面、工具栏、管理/底部面板与大片空白。
+- **新增三个零依赖脚本**：
+  - `scripts/compile_codeblocks.py`：Windows + Code::Blocks 自带 MinGW 下编译并采集真实运行输出；
+    普通 `g++` 驱动静默失败时自动降级 `cc1plus.exe → as.exe → ld.exe`；产出 `<name>.exe` 与 `<name>_output.txt`。
+  - `scripts/capture_results.py`：生成「左代码 + 右运行结果」紧凑并排 PNG（`--src-dir` 需纯 ASCII、
+    `--job NAME[=INPUT]` 可重复）；只结束自己启动的 IDE 与控制台进程，不 `taskkill /IM` 误杀用户窗口。
+  - `scripts/win_capture.py`：纯 ctypes 截图底层（BitBlt / `PrintWindow(PW_RENDERFULLCONTENT)` + 手写 PNG）。
+- **overlap 版式（`capture_results.py --style overlap`，2026-12-25 用户样例对齐）**：
+  完整 Code::Blocks 窗口（标题栏/菜单/工具栏/状态栏，880×560）居左，控制台经
+  `cb_console_runner.exe` 浮于右侧偏上（442×445），DWM 强制深色标题栏；
+  自动发 Shift+F2 / F2 隐藏 Management 与 Logs 面板、`push_topmost_below()` 压掉区域内
+  无关置顶浮窗；z-order 用 `SetWindowPos(cb_hwnd, con_hwnd, …)` 保证代码不被完全遮挡；
+  `WM_VSCROLL(SB_BOTTOM)` 让输出从首行完整显示；像素自检 + 重试，截后恢复面板状态。
+- **实测**：`cb_console_runner.exe` 会把控制台标题设为 exe 路径（覆盖 `title` 标记），故按 `<name>.exe` 定位窗口；
+  新脚本用实验 3 源码冒烟，产出截图与原版一致。`tests/audit_defects.py` 确认缺陷 0 项，
+  `tests/coverage.md` 与上一版无差异（本机无 Pillow 导致 `run_checks.py` 的 PNG 渲染阶段跳过，属既有环境限制）。
+
 ## 1.3.30（2026-12-03）
 
 - **修复 `--compile-check` 的源码切段**（两个叠加的 bug）：

@@ -1,5 +1,9 @@
-# 已知缺陷与未验证项（dsa-lab-report 1.3.30）
+# 已知缺陷与未验证项（dsa-lab-report 1.3.31）
 
+> **1.3.31 新增 · 未验证项**：第 5 步的 `compile_codeblocks.py` / `capture_results.py` 只在
+> Windows + Code::Blocks 17（自带 TDM-GCC 5.1.0）实机冒烟通过；其它 IDE 版本、macOS / Linux
+> 及用户自备截图路径未做 GUI 实测，规范里的环境差异段落已注明降级方式。
+>
 > **1.3.30 修复 · D-13**：`--compile-check` 把附录拼成一行且只认独立标题，导致带描述标题的附录只切出 1 段、误报 FAIL。现按段落拼接并放宽标题匹配。
 >
 > **1.3.29 修复**：`--split-title` 默认保留原标题，补全需 `--complete-titles`。
