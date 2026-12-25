@@ -1,4 +1,4 @@
-# 四十七阶段坏样本覆盖表
+# 四十九阶段坏样本覆盖表
 
 每次修改脚本或基底后重跑 `python tests/run_checks.py`。
 
@@ -51,6 +51,8 @@
 | 阶段45 编译检查 | 附录能拆出源码段；无编译器时 SKIP 返回 True；编译器返回 0/1 时分别 PASS/FAIL | (True, True, True, True) | (True, True, True, True) | 通过 |
 | 阶段46 左回环不越界 | left_loop 的通道必须平移到画布内（不得出现负坐标），画布宽度同时扩展 | (True, True, True) | (True, True, True) | 通过 |
 | 阶段47 带后缀标题切段 | 附录写成「实验一 描述（graph.cpp）：」时须切出 2 个源码单元，每段从 #include 开始 | (True, True, True) | (True, True, True) | 通过 |
+| 阶段48 文风档案 | learn 写出 profile + card（含四/六两节）；对同一份报告 check 的 style_match=1.00 PASS | (True, True, True) | (True, True, True) | 通过 |
+| 阶段49 相似度审计 | 同一份报告的副本放进 corpus：须报 max=100.00% 且判定 FAIL、退出码 1 | (True, True) | (True, True) | 通过 |
 
 ## 说明
 

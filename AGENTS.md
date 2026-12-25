@@ -100,6 +100,11 @@ python scripts/flowchart.py --spec spec.json --svg flow.svg --dot flow.gv
 见 `dsh/PLUGIN.md`。本包自带入口说明，**不会自动写入** `~/.dsh`；
 注册需用户显式执行该文件中的复制命令。
 
+## 五·五、防雷同
+
+- 四、六两节先 `pick_variant.py` 选骨架；有本人旧报告时用 `anti_similarity.py --learn` 学 `style_profile.json`，写时按 `style_card.md` 的统计特征写。
+- 生成后跑 `anti_similarity.py --check ... --profile ... [--against 旧稿]`；交出前可 `--corpus <目录>` 全班互查。**只学表达习惯，不抄句子。**
+
 ## 六、许可证
 
 MIT，见 `LICENSE`。第三方组件 `skills/word-flowchart/` 同为 MIT

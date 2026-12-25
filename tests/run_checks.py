@@ -1355,8 +1355,52 @@ print('EMBED_OK')
                "附录写成「实验一 描述（graph.cpp）：」时须切出 2 个源码单元，每段从 #include 开始",
                "(True, True, True)", s47)
 
+        # 阶段 48：个人文风档案 --learn / --check（1.3.32）。
+        def s48():
+            import subprocess
+            out = tmp / "s48.docx"
+            B.build(EXAMPLE, out, BASE)
+            script = ROOT / "scripts" / "anti_similarity.py"
+            prof = tmp / "s48_profile.json"
+            card = tmp / "s48_card.md"
+            r = subprocess.run([sys.executable, str(script), "--learn", str(out),
+                                "--out", str(prof), "--card", str(card)],
+                               capture_output=True, text=True, encoding="utf-8",
+                               errors="replace")
+            learned = r.returncode == 0 and prof.is_file() and card.is_file()
+            data = json.loads(prof.read_text(encoding="utf-8")) if prof.is_file() else {}
+            has = all(k in data.get("sections", {}) for k in ("四_实验设计方案", "六_实验小结"))
+            r2 = subprocess.run([sys.executable, str(script), "--check", str(out),
+                                 "--profile", str(prof)],
+                                capture_output=True, text=True, encoding="utf-8",
+                                errors="replace")
+            ok = "style_match=1.00 PASS" in r2.stdout
+            return (learned, has, ok)
+        record("阶段48 文风档案",
+               "learn 写出 profile + card（含四/六两节）；对同一份报告 check 的 style_match=1.00 PASS",
+               "(True, True, True)", s48)
+
+        # 阶段 49：相似度审计 --corpus（1.3.32）。
+        def s49():
+            import subprocess
+            sub = tmp / "s49"
+            sub.mkdir(exist_ok=True)
+            a = sub / "a.docx"
+            B.build(EXAMPLE, a, BASE)
+            shutil.copyfile(a, sub / "b.docx")   # 100% 相同
+            script = ROOT / "scripts" / "anti_similarity.py"
+            r = subprocess.run([sys.executable, str(script), "--corpus", str(sub)],
+                               capture_output=True, text=True, encoding="utf-8",
+                               errors="replace")
+            hit = "max=100.00%" in r.stdout and "FAIL" in r.stdout
+            rc = r.returncode == 1
+            return (hit, rc)
+        record("阶段49 相似度审计",
+               "同一份报告的副本放进 corpus：须报 max=100.00% 且判定 FAIL、退出码 1",
+               "(True, True)", s49)
+
         lines = [
-            "# 四十七阶段坏样本覆盖表",
+            "# 四十九阶段坏样本覆盖表",
             "",
             "每次修改脚本或基底后重跑 `python tests/run_checks.py`。",
             "",
