@@ -66,6 +66,13 @@ def _four_parts(text):
     return designs, steps
 
 
+def _four_algos(text):
+    return re.findall(r"2\.\s*算法描述\s*\n(.*?)(?=\n\s*3\.\s*实验步骤)", text, re.S)
+
+
+NUM_ITEM = re.compile(r"^\s*(?:\d+\s*[.、]|[（(]\s*\d+\s*[)）])")
+
+
 def run_gate(docx_path, max_sentence=150, min_four=1200, min_six=1000,
              min_design=150, max_design=250, min_steps=6, max_steps=8, verbose=True):
     root = B.read_xml(docx_path)
@@ -121,6 +128,22 @@ def run_gate(docx_path, max_sentence=150, min_four=1200, min_six=1000,
     results.append((bool(steps) and not bad_steps, "R8 实验步骤条数",
                     "各实验 %s 条（要求 %d–%d）" % (
                         ", ".join(str(c) for c in counts) or "未识别", min_steps, max_steps)))
+
+    numbered_steps = [i + 1 for i, x in enumerate(steps)
+                      if any(NUM_ITEM.match(l) for l in x.splitlines())]
+    results.append((not numbered_steps, "R9 实验步骤不编号",
+                    "一行一条、无编号" if not numbered_steps
+                    else "第 %s 个实验的步骤带了编号" % ",".join(map(str, numbered_steps))))
+
+    algos = _four_algos(four)
+    numbered_algos = [i + 1 for i, x in enumerate(algos)
+                      if any(NUM_ITEM.match(l) for l in x.splitlines())]
+    has_struct = bool(algos) and all(
+        ("存储结构定义：" in x or "存储结构：" in x) for x in algos)
+    results.append((bool(algos) and not numbered_algos and has_struct,
+                    "R10 算法描述不编号+存储结构",
+                    "无编号、有存储结构" if (algos and not numbered_algos and has_struct)
+                    else "编号=%s 存储结构=%s" % (numbered_algos or "无", has_struct)))
 
     failed = [r for r in results if not r[0]]
     if verbose:

@@ -104,15 +104,15 @@ def render(facts, seed=0, titles=None, book=None):
         for slot in slots4:
             lines.append(slot["label"])
             if slot["id"] == "procedure" and isinstance(merged.get("procedure"), list):
-                for n, item in enumerate(merged["procedure"], 1):
-                    lines.append("%d.%s" % (n, str(item).strip()))
+                for item in merged["procedure"]:
+                    lines.append(str(item).strip())
                 continue
             if slot["id"] == "algorithm" and isinstance(merged.get("functions"), list):
                 if merged.get("structure_code"):
-                    lines.append("存储结构：")
+                    lines.append("存储结构定义：")
                     lines.append(str(merged["structure_code"]).strip())
-                for n, fn in enumerate(merged["functions"], 1):
-                    lines.append("%d.%s" % (n, str(fn).strip()))
+                for fn in merged["functions"]:
+                    lines.append(str(fn).strip())
                 continue
             text = _choose(rng, slot, merged)
             if text:

@@ -2,7 +2,7 @@
 name: dsa-lab-report
 description: 数据结构实验报告的内容生成与格式化 Skill。按七阶段流水线工作 - ①了解实验任务与模板要求 ②依题目要求生成实验代码 ③撰写实验设计方案（实验步骤、设计思想、算法描述、开发流程）④把源码与标准程序流程图填入第七项附录 ⑤把真实运行截图按子实验填入第五节实验结果 ⑥生成并填充实验小结（收获、心得体会、注意事项、存在问题及解决办法、建议）⑦去 AI 痕迹并检查格式错误。流程图可导出 SVG、高清 PNG 与原生可编辑 PPTX；Windows + Code::Blocks 环境可生成「左代码 + 右运行结果」紧凑截图。产出与模板逐格一致、正文符合宋体五号固定 20 磅规范的 Word。当用户要求写或生成数据结构实验报告、按模板补全实验设计方案或实验小结、给实验结果补运行截图或用 Code::Blocks 跑一遍并截图、生成实验代码与流程图、给附录加流程图、把流程图导出成 PPT/PPTX/PNG/SVG、去 AI 痕迹、检查报告格式错误时使用。**不适用于**课程设计报告、毕业论文、实习报告或其他课程的实验报告（模板只对应数据结构实验 1-4）；「去 AI 痕迹」只清理 ·、emoji、弯引号等格式符号，不改写措辞，也不提供规避查重或 AIGC 检测的功能。
 agent_created: true
-version: "1.3.37"
+version: "1.3.38"
 license: MIT
 ---
 
@@ -65,6 +65,8 @@ python "<skill-dir>/scripts/build_report.py" --build --data data.json --out repo
 - `data.json`、流程图 spec、附录清单 JSON 允许带 UTF-8 BOM（记事本 / PowerShell 5.1 另存的默认行为），脚本按 `utf-8-sig` 读取；源码文件里的 BOM 也会被剥掉。
 
 ### 第 0 步 · 选内容组织变体（1.3.10 起）
+
+> ⚠️ **1.3.38 起变体系统停用**：A/B/C 的（1）编号格式与 golden 冲突，且从未接入渲染器。一律按 golden：小节标题 `1. 设计思想`… 保留；算法描述条目与实验步骤不编号。
 
 同一道题多人使用同一个 skill 时，最大的雷同来源是**章节组织方式完全一致**。生成正文前先随机挑一套变体，并记录种子：
 
@@ -340,7 +342,7 @@ python scripts/build_report.py --verify --docx assets/report_base.docx
 
 ## 版本历史
 
-当前 **1.3.37**（facts 支持多版本：每个字段给 2–3 种等价说法，seed 逐字段选）。完整历史见 `CHANGELOG.md`。
+当前 **1.3.38**（格式定案以 golden 样本为准：算法描述/实验步骤不编号，存储结构定义：）。完整历史见 `CHANGELOG.md`。
 
 - **1.3.32**：新增 `scripts/anti_similarity.py`（防雷同）——`--learn` 学个人文风档案、`--check` 比对文风偏离与 n-gram 重合、`--corpus` 班级两两审计；阶段 48/49。
 - **1.3.31**：新增「第 5 步 · 填写实验结果（五）」与 `references/result-section.md`（默认只写小标题 + 截图、用户可指定才写文字、绝不编造运行结果）；新增 `scripts/compile_codeblocks.py`（g++ 驱动失效自动降级 cc1plus→as→ld）、`scripts/capture_results.py`、`scripts/win_capture.py`；description / 定位 / 阶段编号 / 交叉引用 / 资源 / 安全边界同步。

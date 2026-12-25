@@ -55,7 +55,7 @@
 | 阶段49 相似度审计 | 同一份报告的副本放进 corpus：须报 max=100.00% 且判定 FAIL、退出码 1 | (True, True) | (True, True) | 通过 |
 | 阶段50 句式库渲染 | 同一 seed 两次结果相同、换 seed 不同；四节含设计思想、六节含收获 | (True, True, True, True) | (True, True, True, True) | 通过 |
 | 阶段51 标准硬门禁 | 渲染出的合规报告在放宽字数门槛后 PASS；默认门槛下不足 1200/400 字须 FAIL R6；六节塞入「综上所述」须 FAIL（R3）且退出码 1 | (True, True, True) | (True, True, True) | 通过 |
-| 阶段52 步骤换行与 flow | procedure 数组渲染成 1. 2. 3. 三条独立段落；flow 箭头链必须出现在正文里 | (True, True, True) | (True, True, True) | 通过 |
+| 阶段52 步骤换行与 flow | procedure 数组渲染成三条独立段落（golden 不编号）；flow 箭头链必须出现在正文里 | (True, True, True) | (True, True, True) | 通过 |
 
 ## 说明
 

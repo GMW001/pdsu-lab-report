@@ -1448,6 +1448,14 @@ print('EMBED_OK')
                 "solution": "改成按列扫描原表，再把交换行列后的元素依次追加到新表",
                 "advice": "可以增加稀疏矩阵乘法的选做内容，并给出更大规模的测试数据",
             }
+            facts["structure_code"] = "typedef struct{ int row,col,val; }Triple;"
+            facts["functions"] = ["创建稀疏矩阵：遍历二维数组，把非零元依次写入三元组表",
+                                   "打印三元组：输出矩阵的规模与每个三元组"]
+            facts["procedure"] = ["读入矩阵的行列数与非零元个数",
+                                   "初始化三元组表的 mu、nu 并把 tu 清零",
+                                   "逐行扫描二维数组并写入非零元",
+                                   "调用打印函数输出三元组",
+                                   "对照原矩阵核对结果"]
             fp = tmp / "s51_facts.json"
             fp.write_text(json.dumps(facts, ensure_ascii=False), encoding="utf-8")
             sp = tmp / "s51_sec.json"
@@ -1498,13 +1506,13 @@ print('EMBED_OK')
                      "procedure": ["读入矩阵的行列数", "建立三元组表", "按列扫描完成转置"]}
             out = R.render(facts, 1)
             four = out["四_实验设计方案"]
-            numbered = ("\n1.读入矩阵的行列数\n2.建立三元组表\n3.按列扫描完成转置"
+            numbered = ("\n读入矩阵的行列数\n建立三元组表\n按列扫描完成转置"
                         in four)
             flow_ok = "定义结构 → 建表 → 按列扫描转置 → 输出验证" in four
             generic = "共五个阶段" not in four
             return (numbered, flow_ok, generic)
         record("阶段52 步骤换行与 flow",
-               "procedure 数组渲染成 1. 2. 3. 三条独立段落；flow 箭头链必须出现在正文里",
+               "procedure 数组渲染成三条独立段落（golden 不编号）；flow 箭头链必须出现在正文里",
                "(True, True, True)", s52)
 
         lines = [
