@@ -1,4 +1,4 @@
-# 已知缺陷与未验证项（dsa-lab-report 1.3.33）
+# 已知缺陷与未验证项（dsa-lab-report 1.3.34）
 
 > **1.3.31 新增 · 未验证项**：第 5 步的 `compile_codeblocks.py` / `capture_results.py` 只在
 > Windows + Code::Blocks 17（自带 TDM-GCC 5.1.0）实机冒烟通过；其它 IDE 版本、macOS / Linux

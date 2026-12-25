@@ -1459,23 +1459,30 @@ print('EMBED_OK')
             dp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
             out_doc = tmp / "s51.docx"
             B.build(str(dp), out_doc, BASE)
-            r = subprocess.run([sys.executable, str(gate), str(out_doc)],
+            r = subprocess.run([sys.executable, str(gate), str(out_doc),
+                                "--min-four", "150", "--min-six", "80"],
                                capture_output=True, text=True, encoding="utf-8",
                                errors="replace")
             good = r.returncode == 0 and "standard_gate=PASS" in r.stdout
+            rd = subprocess.run([sys.executable, str(gate), str(out_doc)],
+                                capture_output=True, text=True, encoding="utf-8",
+                                errors="replace")
+            strict_default = rd.returncode == 1 and "R6" in rd.stdout
             bad = dict(data)
             bad["六_实验小结"] = bad["六_实验小结"] + "\n综上所述，本实验意义重大。"
             bp = tmp / "s51_bad.json"
             bp.write_text(json.dumps(bad, ensure_ascii=False), encoding="utf-8")
             out_bad = tmp / "s51_bad.docx"
             B.build(str(bp), out_bad, BASE)
-            rb = subprocess.run([sys.executable, str(gate), str(out_bad)],
+            rb = subprocess.run([sys.executable, str(gate), str(out_bad),
+                                 "--min-four", "150", "--min-six", "80"],
                                 capture_output=True, text=True, encoding="utf-8",
                                 errors="replace")
-            return (good, rb.returncode == 1 and "R3" in rb.stdout)
+            return (good, rb.returncode == 1 and "R3" in rb.stdout, strict_default)
         record("阶段51 标准硬门禁",
-               "渲染出的合规报告 standard_gate=PASS；六节塞入「综上所述」须 FAIL（R3）且退出码 1",
-               "(True, True)", s51)
+               "渲染出的合规报告在放宽字数门槛后 PASS；默认门槛下不足 1200/400 字须 FAIL R6；"
+               "六节塞入「综上所述」须 FAIL（R3）且退出码 1",
+               "(True, True, True)", s51)
 
         lines = [
             "# 五十一阶段坏样本覆盖表",

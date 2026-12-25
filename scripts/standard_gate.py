@@ -9,7 +9,7 @@
   R3 AI 腔词表   「综上所述」「值得注意的是」等，命中即 FAIL
   R4 符号         `·`、emoji、`**` 等 AI 排版符号不得残留
   R5 句长        最长句 > --max-sentence（默认 150 字）判 FAIL
-  R6 字数        四节正文 < 200 字或六节 < 150 字判 FAIL
+  R6 字数        四节正文 < 1200 字或六节 < 400 字判 FAIL（--min-four/--min-six 可调）
 
 用法::
 
@@ -55,7 +55,7 @@ def _sentences(text):
     return [s.strip() for s in re.split(r"[。！？!?；;]+", text) if s.strip()]
 
 
-def run_gate(docx_path, max_sentence=150, min_four=200, min_six=150, verbose=True):
+def run_gate(docx_path, max_sentence=150, min_four=1200, min_six=400, verbose=True):
     root = B.read_xml(docx_path)
     four = section_body(root, "四_实验设计方案")
     six = section_body(root, "六_实验小结")
@@ -110,8 +110,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="实验报告标准硬门禁")
     ap.add_argument("docx")
     ap.add_argument("--max-sentence", type=int, default=150)
-    ap.add_argument("--min-four", type=int, default=200)
-    ap.add_argument("--min-six", type=int, default=150)
+    ap.add_argument("--min-four", type=int, default=1200)
+    ap.add_argument("--min-six", type=int, default=400)
     args = ap.parse_args(argv)
     ok = run_gate(args.docx, args.max_sentence, args.min_four, args.min_six)
     return 0 if ok else 1
