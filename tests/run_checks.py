@@ -1515,6 +1515,24 @@ print('EMBED_OK')
                "procedure 数组渲染成三条独立段落（golden 不编号）；flow 箭头链必须出现在正文里",
                "(True, True, True)", s52)
 
+        # 阶段 53：structure_code 数组 → 按 seed 选一条，不能 str(list)（1.3.40）。
+        def s53():
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import render_sections as R
+            codes = ["typedef struct{ int a; }A;", "typedef struct{ int b; }B;", "typedef struct{ int c; }C;"]
+            facts = {"topic": "测试", "structure": "结构", "why": "因为", "approach": "先做", "purpose": "理解",
+                     "flow": "甲 → 乙 → 丙", "gain": "收获", "insight": "心得", "caution": "注意",
+                     "problem": "问题", "solution": "办法", "advice": "建议",
+                     "functions": ["函数甲：做甲", "函数乙：做乙"], "structure_code": codes}
+            four = R.render(facts, 5)["四_实验设计方案"]
+            not_list = "['" not in four and '["' not in four
+            chosen = sum(1 for c in codes if c in four) == 1
+            has_head = "存储结构定义：" in four
+            return (not_list, chosen, has_head)
+        record("阶段53 structure_code 数组",
+               "structure_code 给 3 种说法时按 seed 选一条 C 代码，绝不能把 list 的 repr 贴进正文",
+               "(True, True, True)", s53)
+
         lines = [
             "# 五十二阶段坏样本覆盖表",
             "",

@@ -56,6 +56,7 @@
 | 阶段50 句式库渲染 | 同一 seed 两次结果相同、换 seed 不同；四节含设计思想、六节含收获 | (True, True, True, True) | (True, True, True, True) | 通过 |
 | 阶段51 标准硬门禁 | 渲染出的合规报告在放宽字数门槛后 PASS；默认门槛下不足 1200/400 字须 FAIL R6；六节塞入「综上所述」须 FAIL（R3）且退出码 1 | (True, True, True) | (True, True, True) | 通过 |
 | 阶段52 步骤换行与 flow | procedure 数组渲染成三条独立段落（golden 不编号）；flow 箭头链必须出现在正文里 | (True, True, True) | (True, True, True) | 通过 |
+| 阶段53 structure_code 数组 | structure_code 给 3 种说法时按 seed 选一条 C 代码，绝不能把 list 的 repr 贴进正文 | (True, True, True) | (True, True, True) | 通过 |
 
 ## 说明
 

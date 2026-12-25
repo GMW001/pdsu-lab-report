@@ -47,13 +47,13 @@
           "id": "procedure",
           "label": "3. 实验步骤",
           "patterns": [
-            "（1）{steps}。（2）{detail}。（3）检查输出并分析结果。",
+            "先{steps}；随后{detail}；最后检查输出并分析结果。",
             "先{steps}，再{detail}，最后运行程序核对输出。",
             "实验步骤依次为：{steps}；然后{detail}；最终验证结果的正确性。",
             "按「{steps}」的顺序完成；其中{detail}。",
-            "（1）{steps}；（2）{detail}；（3）记录运行结果。"
+            "先{steps}；再{detail}；最后记录运行结果。"
           ],
-          "note": "facts 里给 procedure 数组时，每项单独一段、写成（1）（2）…；没有该数组时用下面的模板合成一段。",
+          "note": "golden 体例：实验步骤一行一条、不编号（6–8 条）；facts.procedure 数组优先，模板只是兜底。",
           "rich_note": "facts 的 procedure 数组按 writing-guide 逐条编号 1.～n.（不是（1）），6–8 条为合格。"
         },
         {

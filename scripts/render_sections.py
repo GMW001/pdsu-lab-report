@@ -108,9 +108,12 @@ def render(facts, seed=0, titles=None, book=None):
                     lines.append(str(item).strip())
                 continue
             if slot["id"] == "algorithm" and isinstance(merged.get("functions"), list):
-                if merged.get("structure_code"):
+                sc = merged.get("structure_code")
+                if isinstance(sc, list):   # 3 种说法：按 seed 选一条，不能 str(list) 贴出
+                    sc = rng.choice(sc) if sc else ""
+                if sc:
                     lines.append("存储结构定义：")
-                    lines.append(str(merged["structure_code"]).strip())
+                    lines.append(str(sc).strip())
                 for fn in merged["functions"]:
                     lines.append(str(fn).strip())
                 continue

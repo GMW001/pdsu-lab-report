@@ -2,6 +2,17 @@
 
 完整变更历史（1.0.0 起）。`SKILL.md` 只保留当前版本摘要，细节都在这里。
 
+## 1.3.40（2026-12-25）
+
+- **修 structure_code 数组渲染**：按第 0.6 步把 `structure_code` 写成 3 种说法数组时，
+  原先把整个数组 `str()` 成了 Python 列表字面量；现在按 seed 选一条。
+- 清理文档残留：
+  - `SKILL.md` 第 143–144 行不再写「procedure 按 1.～n. 编号」「functions 输出 1.对象名」；
+  - `phrasebook.json` 的 procedure 兜底骨架去掉（1）…（2）… 编号；
+  - `standard_gate.py` 文件头 R6 改 1000 字并补 R7–R10；
+  - `SKILL.md` 门禁规则数 6 → 10；版式硬规则与 `design_section_template.md` 的变体残留改为 golden 单一口径。
+- 新增阶段 53：structure_code 数组 → 必须是一条 C 代码而不是列表字面量。
+
 ## 1.3.39（2026-12-25）
 
 - SKILL 第 0.6 步改为硬要求：facts **每个字段给 3 种等价说法**（不是 2 种）。
