@@ -22,7 +22,14 @@
             "为实现{goal}，本实验使用{structure}表示{topic}，并完成{operations}等操作。",
             "{topic}的存储结构选为{structure}，设计思路是先明确{goal}，再按{steps}完成实现。",
             "本次实验要解决的问题是{goal}；据此确定用{structure}保存{topic}，并围绕{operations}展开。"
-          ]
+          ],
+          "rich_patterns": [
+            "本实验基于{structure}存储{topic}。{why}。{approach}。通过本实验，{purpose}。",
+            "本实验采用{structure}存储{topic}。{why}。{approach}。通过该实验，{purpose}。",
+            "{why}。因此本实验选用{structure}存储{topic}。{approach}。通过这个实验，{purpose}。",
+            "本实验围绕{topic}展开，用{structure}存储数据。{why}。{approach}。通过该实验，{purpose}。"
+          ],
+          "rich_note": "按 writing-guide §四：三层句（用什么存、为什么 → 本实验算法怎么做 → 理解到什么），整段 150–250 字。需要 facts: why / approach / purpose。"
         },
         {
           "id": "algorithm",
@@ -33,7 +40,8 @@
             "实现上分{steps}几个环节，核心是{detail}。",
             "具体做法是：{steps}；{detail}。",
             "算法由{steps}组成，关键步骤为{detail}。"
-          ]
+          ],
+          "rich_note": "facts 给了 functions（字符串数组）时按 writing-guide 的「1.对象名：做法」逐条编号（1. 后不加空格），有 structure_code 时先贴存储结构代码。"
         },
         {
           "id": "procedure",
@@ -44,18 +52,20 @@
             "实验步骤依次为：{steps}；然后{detail}；最终验证结果的正确性。",
             "按「{steps}」的顺序完成；其中{detail}。",
             "（1）{steps}；（2）{detail}；（3）记录运行结果。"
-          ]
+          ],
+          "note": "facts 里给 procedure 数组时，每项单独一段、写成（1）（2）…；没有该数组时用下面的模板合成一段。",
+          "rich_note": "facts 的 procedure 数组按 writing-guide 逐条编号 1.～n.（不是（1）），6–8 条为合格。"
         },
         {
           "id": "flow",
           "label": "4. 开发流程",
           "patterns": [
-            "开发流程：分析需求 → 设计{structure} → 编写代码 → 编译调试 → 运行验证。",
-            "先读懂题意，再确定{structure}，接着编码、调试，最后用测试数据验证完整流程。",
-            "从需求分析开始，经结构设计、编码实现、编译调试，到运行验证，共五个阶段。",
-            "按 需求 → 设计 → 编码 → 调试 → 验证 的顺序推进，设计阶段确定{structure}。",
-            "开发按「需求分析 → 结构设计 → 编码 → 调试 → 验证」展开，{flow}。"
-          ]
+            "开发流程：{flow}。",
+            "本实验按「{flow}」的顺序推进。",
+            "具体流程为：{flow}。",
+            "从需求分析到运行验证，整个开发流程为：{flow}。"
+          ],
+          "note": "四条都使用 {flow}；{flow} 应写成箭头链，例如：定义结构 → 编写创建函数 → 实现转置 → 实现加法 → 代入测试矩阵验证"
         }
       ]
     },
@@ -113,5 +123,12 @@
         }
       ]
     }
+  },
+  "writing_guide_refs": {
+    "design": "writing-guide.md §四 第 78–92 行：150–250 字，三层顺序",
+    "algorithm": "writing-guide.md §四 第 94–108 行：1.对象名：做法",
+    "procedure": "writing-guide.md §四 第 110–112 行：1.～n.，6–8 条",
+    "flow": "writing-guide.md §四 第 114–120 行：一行箭头链",
+    "six": "writing-guide.md §六 第 134–138 行：约 1500 字"
   }
 }

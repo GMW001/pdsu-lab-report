@@ -52,10 +52,22 @@ def section_body(root, key):
 
 
 def _sentences(text):
-    return [s.strip() for s in re.split(r"[。！？!?；;]+", text) if s.strip()]
+    # 按行（段落）先拆，再拆句号——编号步骤每条独立成行时不能算成一句长句
+    out = []
+    for line in text.splitlines():
+        out.extend(s.strip() for s in re.split(r"[。！？!?；;]+", line) if s.strip())
+    return out
 
 
-def run_gate(docx_path, max_sentence=150, min_four=1200, min_six=400, verbose=True):
+def _four_parts(text):
+    """Return the bodies of 设计思想 / 实验步骤 for every experiment block."""
+    designs = re.findall(r"1\.\s*设计思想\s*\n(.*?)(?=\n\s*2\.\s*算法描述)", text, re.S)
+    steps = re.findall(r"3\.\s*实验步骤\s*\n(.*?)(?=\n\s*4\.\s*开发流程)", text, re.S)
+    return designs, steps
+
+
+def run_gate(docx_path, max_sentence=150, min_four=1200, min_six=1000,
+             min_design=150, max_design=250, min_steps=6, max_steps=8, verbose=True):
     root = B.read_xml(docx_path)
     four = section_body(root, "四_实验设计方案")
     six = section_body(root, "六_实验小结")
@@ -97,6 +109,19 @@ def run_gate(docx_path, max_sentence=150, min_four=1200, min_six=400, verbose=Tr
     results.append((ok_len, "R6 字数",
                     "四 %d / 六 %d 字" % (len(four), len(six))))
 
+    designs, steps = _four_parts(four)
+    bad_design = [len(re.sub(r"\s", "", x)) for x in designs
+                  if not (min_design <= len(re.sub(r"\s", "", x)) <= max_design)]
+    results.append((bool(designs) and not bad_design, "R7 设计思想字数",
+                    "各实验 %s 字（要求 %d–%d）" % (
+                        ", ".join(str(len(re.sub(r"\s", "", x))) for x in designs) or "未识别",
+                        min_design, max_design)))
+    counts = [len([l for l in x.splitlines() if l.strip()]) for x in steps]
+    bad_steps = [c for c in counts if not (min_steps <= c <= max_steps)]
+    results.append((bool(steps) and not bad_steps, "R8 实验步骤条数",
+                    "各实验 %s 条（要求 %d–%d）" % (
+                        ", ".join(str(c) for c in counts) or "未识别", min_steps, max_steps)))
+
     failed = [r for r in results if not r[0]]
     if verbose:
         print("standard_gate=%s rules=%d failed=%d"
@@ -111,9 +136,14 @@ def main(argv=None):
     ap.add_argument("docx")
     ap.add_argument("--max-sentence", type=int, default=150)
     ap.add_argument("--min-four", type=int, default=1200)
-    ap.add_argument("--min-six", type=int, default=400)
+    ap.add_argument("--min-six", type=int, default=1000)
+    ap.add_argument("--min-design", type=int, default=150)
+    ap.add_argument("--max-design", type=int, default=250)
+    ap.add_argument("--min-steps", type=int, default=6)
+    ap.add_argument("--max-steps", type=int, default=8)
     args = ap.parse_args(argv)
-    ok = run_gate(args.docx, args.max_sentence, args.min_four, args.min_six)
+    ok = run_gate(args.docx, args.max_sentence, args.min_four, args.min_six,
+                  args.min_design, args.max_design, args.min_steps, args.max_steps)
     return 0 if ok else 1
 
 

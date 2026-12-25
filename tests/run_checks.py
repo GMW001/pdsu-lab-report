@@ -1460,7 +1460,8 @@ print('EMBED_OK')
             out_doc = tmp / "s51.docx"
             B.build(str(dp), out_doc, BASE)
             r = subprocess.run([sys.executable, str(gate), str(out_doc),
-                                "--min-four", "150", "--min-six", "80"],
+                                "--min-four", "150", "--min-six", "80",
+                                "--min-design", "0", "--min-steps", "0", "--max-steps", "99"],
                                capture_output=True, text=True, encoding="utf-8",
                                errors="replace")
             good = r.returncode == 0 and "standard_gate=PASS" in r.stdout
@@ -1475,7 +1476,8 @@ print('EMBED_OK')
             out_bad = tmp / "s51_bad.docx"
             B.build(str(bp), out_bad, BASE)
             rb = subprocess.run([sys.executable, str(gate), str(out_bad),
-                                 "--min-four", "150", "--min-six", "80"],
+                                 "--min-four", "150", "--min-six", "80",
+                                "--min-design", "0", "--min-steps", "0", "--max-steps", "99"],
                                 capture_output=True, text=True, encoding="utf-8",
                                 errors="replace")
             return (good, rb.returncode == 1 and "R3" in rb.stdout, strict_default)
@@ -1484,8 +1486,29 @@ print('EMBED_OK')
                "六节塞入「综上所述」须 FAIL（R3）且退出码 1",
                "(True, True, True)", s51)
 
+        # 阶段 52：procedure 数组逐条换行 + flow 必须带 {flow}（1.3.35）。
+        def s52():
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import render_sections as R
+            facts = {"topic": "稀疏矩阵的转置", "structure": "三元组顺序表",
+                     "operations": "转置", "goal": "掌握转置", "steps": "按列扫描",
+                     "detail": "行列互换", "flow": "定义结构 → 建表 → 按列扫描转置 → 输出验证",
+                     "gain": "理解了转置", "insight": "有序很重要", "caution": "编号从 1 起",
+                     "problem": "结果无序", "solution": "按列扫描", "advice": "加测试数据",
+                     "procedure": ["读入矩阵的行列数", "建立三元组表", "按列扫描完成转置"]}
+            out = R.render(facts, 1)
+            four = out["四_实验设计方案"]
+            numbered = ("\n1.读入矩阵的行列数\n2.建立三元组表\n3.按列扫描完成转置"
+                        in four)
+            flow_ok = "定义结构 → 建表 → 按列扫描转置 → 输出验证" in four
+            generic = "共五个阶段" not in four
+            return (numbered, flow_ok, generic)
+        record("阶段52 步骤换行与 flow",
+               "procedure 数组渲染成 1. 2. 3. 三条独立段落；flow 箭头链必须出现在正文里",
+               "(True, True, True)", s52)
+
         lines = [
-            "# 五十一阶段坏样本覆盖表",
+            "# 五十二阶段坏样本覆盖表",
             "",
             "每次修改脚本或基底后重跑 `python tests/run_checks.py`。",
             "",

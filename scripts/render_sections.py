@@ -25,6 +25,7 @@ facts.json 结构::
       "problem": "输出顺序和预期不一致",
       "solution": "统一编号基准后重新测试",
       "advice": "增加带权图最短路径的选做内容",
+      "procedure": ["第一项", "第二项"],
       "experiments": [ {"name": "实验一", "topic": "...", ...}, ... ]
     }
 
@@ -56,9 +57,16 @@ def _fill(pattern, facts):
         return ""
 
 
-def _choose(rng, patterns, facts):
-    usable = [t for t in (_fill(p, facts) for p in patterns) if t]
-    return rng.choice(usable) if usable else ""
+def _choose(rng, slot, facts):
+    """Pick a sentence. Rich three-layer templates win when their facts exist."""
+    for key in ("rich_patterns", "patterns"):
+        pats = slot.get(key) if isinstance(slot, dict) else None
+        if not pats:
+            continue
+        usable = [t for t in (_fill(p, facts) for p in pats) if t]
+        if usable:
+            return rng.choice(usable)
+    return ""
 
 
 def render(facts, seed=0, titles=None, book=None):
@@ -80,7 +88,18 @@ def render(facts, seed=0, titles=None, book=None):
         lines = [str(name)]
         for slot in slots4:
             lines.append(slot["label"])
-            text = _choose(rng, slot["patterns"], merged)
+            if slot["id"] == "procedure" and isinstance(merged.get("procedure"), list):
+                for n, item in enumerate(merged["procedure"], 1):
+                    lines.append("%d.%s" % (n, str(item).strip()))
+                continue
+            if slot["id"] == "algorithm" and isinstance(merged.get("functions"), list):
+                if merged.get("structure_code"):
+                    lines.append("存储结构：")
+                    lines.append(str(merged["structure_code"]).strip())
+                for n, fn in enumerate(merged["functions"], 1):
+                    lines.append("%d.%s" % (n, str(fn).strip()))
+                continue
+            text = _choose(rng, slot, merged)
             if text:
                 lines.append(text)
         blocks.append("\n".join(lines))
@@ -91,7 +110,7 @@ def render(facts, seed=0, titles=None, book=None):
     slots6 = book["sections"]["六_实验小结"]["slots"]
     paras = [t6]
     for slot in slots6:
-        text = _choose(rng, slot["patterns"], facts)
+        text = _choose(rng, slot, facts)
         if text:
             paras.append(text)
     out["六_实验小结"] = "\n".join(paras)
