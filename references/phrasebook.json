@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "note": "数据结构实验报告 四/六 两节的句式库。每条是一个完整句子的骨架，{xxx} 是占位符，由 facts.json 提供。render_sections.py 按 seed 从每个 slot 里随机选一条、填好占位符。只放实验报告体的陈述句：无第一人称滥用、无排比、无 emoji、无中圆点。",
+  "placeholders": [
+    "topic",
+    "structure",
+    "operations",
+    "goal",
+    "steps",
+    "detail",
+    "flow"
+  ],
+  "sections": {
+    "四_实验设计方案": {
+      "slots": [
+        {
+          "id": "design",
+          "label": "1. 设计思想",
+          "patterns": [
+            "本实验围绕{topic}展开，采用{structure}组织数据，目标是{goal}。",
+            "「{topic}」的关键在{detail}，设计上选择{structure}来承载数据，以实现{goal}。",
+            "为实现{goal}，本实验使用{structure}表示{topic}，并完成{operations}等操作。",
+            "{topic}的存储结构选为{structure}，设计思路是先明确{goal}，再按{steps}完成实现。",
+            "本次实验要解决的问题是{goal}；据此确定用{structure}保存{topic}，并围绕{operations}展开。"
+          ]
+        },
+        {
+          "id": "algorithm",
+          "label": "2. 算法描述",
+          "patterns": [
+            "算法先{steps}；随后{detail}。",
+            "程序以{structure}为基础，依次完成{steps}，其中{detail}。",
+            "实现上分{steps}几个环节，核心是{detail}。",
+            "具体做法是：{steps}；{detail}。",
+            "算法由{steps}组成，关键步骤为{detail}。"
+          ]
+        },
+        {
+          "id": "procedure",
+          "label": "3. 实验步骤",
+          "patterns": [
+            "（1）{steps}。（2）{detail}。（3）检查输出并分析结果。",
+            "先{steps}，再{detail}，最后运行程序核对输出。",
+            "实验步骤依次为：{steps}；然后{detail}；最终验证结果的正确性。",
+            "按「{steps}」的顺序完成；其中{detail}。",
+            "（1）{steps}；（2）{detail}；（3）记录运行结果。"
+          ]
+        },
+        {
+          "id": "flow",
+          "label": "4. 开发流程",
+          "patterns": [
+            "开发流程：分析需求 → 设计{structure} → 编写代码 → 编译调试 → 运行验证。",
+            "先读懂题意，再确定{structure}，接着编码、调试，最后用测试数据验证完整流程。",
+            "从需求分析开始，经结构设计、编码实现、编译调试，到运行验证，共五个阶段。",
+            "按 需求 → 设计 → 编码 → 调试 → 验证 的顺序推进，设计阶段确定{structure}。",
+            "开发按「需求分析 → 结构设计 → 编码 → 调试 → 验证」展开，{flow}。"
+          ]
+        }
+      ]
+    },
+    "六_实验小结": {
+      "slots": [
+        {
+          "id": "gain",
+          "label": "收获",
+          "patterns": [
+            "通过本次实验，最大的收获是{gain}。",
+            "这次实验的收获在于：{gain}。",
+            "完成{topic}后，收获是{gain}。",
+            "{gain}，这是我做这次实验最主要的收获。"
+          ]
+        },
+        {
+          "id": "insight",
+          "label": "心得体会",
+          "patterns": [
+            "在动手过程中体会到，{detail}，这也是本次实验的一点心得。",
+            "实验让我意识到细节的重要：{detail}。",
+            "实际操作中对{detail}的理解比看书时更清楚，这是最深的一点心得。",
+            "做完以后回头看，{detail}。"
+          ]
+        },
+        {
+          "id": "caution",
+          "label": "注意事项",
+          "patterns": [
+            "需要注意：{caution}。",
+            "如果忽略{caution}，后面的结果就会出错。",
+            "实验时要留意{caution}。",
+            "容易出错的地方是{caution}，写代码时应提前留意。"
+          ]
+        },
+        {
+          "id": "problem",
+          "label": "存在问题及解决办法",
+          "patterns": [
+            "实验中遇到的问题：{problem}。解决办法是{solution}。",
+            "遇到的问题是{problem}，后来通过{solution}解决了。",
+            "调试时发现{problem}；处理办法：{solution}。",
+            "一开始{problem}，后来{solution}，问题才解决。"
+          ]
+        },
+        {
+          "id": "advice",
+          "label": "建议",
+          "patterns": [
+            "建议：{advice}。",
+            "对后续实验的建议是：{advice}。",
+            "如果能增加{advice}，会更有助于理解。",
+            "{advice}，这是我对本实验的一点建议。"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
 name: dsa-lab-report
 description: 数据结构实验报告的内容生成与格式化 Skill。按七阶段流水线工作 - ①了解实验任务与模板要求 ②依题目要求生成实验代码 ③撰写实验设计方案（实验步骤、设计思想、算法描述、开发流程）④把源码与标准程序流程图填入第七项附录 ⑤把真实运行截图按子实验填入第五节实验结果 ⑥生成并填充实验小结（收获、心得体会、注意事项、存在问题及解决办法、建议）⑦去 AI 痕迹并检查格式错误。流程图可导出 SVG、高清 PNG 与原生可编辑 PPTX；Windows + Code::Blocks 环境可生成「左代码 + 右运行结果」紧凑截图。产出与模板逐格一致、正文符合宋体五号固定 20 磅规范的 Word。当用户要求写或生成数据结构实验报告、按模板补全实验设计方案或实验小结、给实验结果补运行截图或用 Code::Blocks 跑一遍并截图、生成实验代码与流程图、给附录加流程图、把流程图导出成 PPT/PPTX/PNG/SVG、去 AI 痕迹、检查报告格式错误时使用。**不适用于**课程设计报告、毕业论文、实习报告或其他课程的实验报告（模板只对应数据结构实验 1-4）；「去 AI 痕迹」只清理 ·、emoji、弯引号等格式符号，不改写措辞，也不提供规避查重或 AIGC 检测的功能。
 agent_created: true
-version: "1.3.32"
+version: "1.3.33"
 license: MIT
 ---
 
@@ -118,6 +118,27 @@ python "<skill-dir>/scripts/anti_similarity.py" --corpus 交稿/ --out similarit
 - 没有旧报告就跳过这一步；`--corpus` 需要用户提供别人的稿子（本地计算，不上传）。
 - **只学表达习惯，不抄句子**：文风像可以，措辞不许复用。
 
+### 第 0.6 步 · 句式库渲染（1.3.33 起）
+
+四、六 两节**不要**让模型自由成句。先写 `facts.json`（只填事实），再用脚本从
+`references/phrasebook.json` 的审核过的句式骨架里按 seed 随机选句、填槽：
+
+```bash
+python "<skill-dir>/scripts/render_sections.py" --facts facts.json --seed 7 --out sections.json
+# 把 sections.json 里的「四_实验设计方案」「六_实验小结」两个键合并进 data.json
+```
+
+`facts.json` 需要的键（有哪些写哪些，缺占位符的句式会被跳过）：
+
+```text
+topic, structure, operations, goal, steps, detail, flow,           ← 四节
+gain, insight, caution, problem, solution, advice                ← 六节
+```
+
+- 句式库 9 个槽位（四节 设计思想/算法描述/实验步骤/开发流程；六节 收获/心得/注意事项/问题/建议），每槽 4–5 条骨架；
+- 同一个 seed 结果固定，换 seed 换一套；每次只换措辞，不换事实；
+- `--facts` 里可加 `"experiments": [{...}, ...]`，四节会按「实验一/实验二…」分块渲染。
+
 ### 第 1 步 · 了解任务
 
 - 读用户给的实验任务书或模板（`.doc`、`.docx` 或文字），提取：实验目的、题目原文、需实现的程序清单、给定数据（矩阵 / 边集 / 图）、运行环境。
@@ -225,6 +246,7 @@ python "<skill-dir>/scripts/embed_png.py" --docx report.docx --cell 五_实验�
 
 ### 第 7 步 · 去 AI 痕迹 + 检查格式错误
 
+- **标准硬门禁**：`python "<skill-dir>/scripts/standard_gate.py" report.docx` 必须输出 `standard_gate=PASS rules=6 failed=0`（R1 四节四维度 / R2 六节≥2 维度 / R3 AI 腔词表 / R4 符号残留 / R5 句长≤150 / R6 字数）。FAIL 就回到第 3、6 步改写，改到过为止。
 - **相似度自检（防雷同）**：`python "<skill-dir>/scripts/anti_similarity.py" --check report.docx --profile style_profile.json --against <本人旧稿>`；没有档案时可只跑 `--corpus <交稿目录>`。`overlap[...] ... PASS` 才算过；WARN 换表达重写该段，FAIL 必须重写。
 - **去 AI 痕迹（只清格式符号）**：清的是 `·`、emoji、弯引号、NBSP、成对 `**加粗**` 这类**排版痕迹**，**不改写措辞**，也不是用来规避查重或 AIGC 检测的——措辞质量由第 6 步自己把住。`--build` 默认已在写盘前自动清洗，也可对已有成品补跑：
 
@@ -313,7 +335,7 @@ python scripts/build_report.py --verify --docx assets/report_base.docx
 
 ## 版本历史
 
-当前 **1.3.32**（新增防雷同：个人文风档案 + 相似度审计；含 1.3.31 七阶段流水线）。完整历史见 `CHANGELOG.md`。
+当前 **1.3.33**（新增「句式库 + 标准硬门禁」：四/六按 seed 从句式库里选句渲染，standard_gate 六条规则不过就 FAIL；含 1.3.32 防雷同）。完整历史见 `CHANGELOG.md`。
 
 - **1.3.32**：新增 `scripts/anti_similarity.py`（防雷同）——`--learn` 学个人文风档案、`--check` 比对文风偏离与 n-gram 重合、`--corpus` 班级两两审计；阶段 48/49。
 - **1.3.31**：新增「第 5 步 · 填写实验结果（五）」与 `references/result-section.md`（默认只写小标题 + 截图、用户可指定才写文字、绝不编造运行结果）；新增 `scripts/compile_codeblocks.py`（g++ 驱动失效自动降级 cc1plus→as→ld）、`scripts/capture_results.py`、`scripts/win_capture.py`；description / 定位 / 阶段编号 / 交叉引用 / 资源 / 安全边界同步。
@@ -348,6 +370,9 @@ python scripts/build_report.py --verify --docx assets/report_base.docx
 - `scripts/capture_results.py`：生成「左 Code::Blocks 代码 + 右 `cb_console_runner.exe` 运行结果」紧凑并排 PNG（`--src-dir` 纯 ASCII / `--bin-dir` / `--out-dir` / `--job NAME[=INPUT]` 可重复）；依赖同目录的 `win_capture.py`。
 - `scripts/win_capture.py`：纯 ctypes 截图工具（BitBlt / `PrintWindow(PW_RENDERFULLCONTENT)` + 手写 PNG），零依赖，`capture_results.py` 的底层模块，也可单独 `python win_capture.py out.png` 抓全屏。
 - `scripts/anti_similarity.py`：**防雷同**（1.3.32 起）——`--learn` 学个人文风档案、`--check` 比对文风与 n-gram 重合、`--corpus` 班级两两审计；只统计四/六两节，只存统计量不存原文。
+- `scripts/render_sections.py`：按 seed 从 `references/phrasebook.json` 渲染四/六两节（`--facts facts.json --seed N --out sections.json`）。
+- `scripts/standard_gate.py`：实验报告标准硬门禁（R1–R6，FAIL 退出码 1）。
+- `references/phrasebook.json`：四节 4 槽 + 六节 5 槽的句式骨架库（9 槽 × 4–5 条）。
 - `serialize_document()`（在 `build_report.py`）：序列化时补回 `mc:Ignorable` 引用的 xmlns 声明，防止 Word 判文件损坏。
 - `scripts/model_diagram/`：内置的流程图渲染器（来自 `flowchart-model-diagram` v1.0.0），提供 PNG/PPTX 输出与文本度量；两处对边标签的向后兼容改动见其 `SOURCE.md`。
 - `assets/report_base.docx`：脱敏后的 golden 基底。

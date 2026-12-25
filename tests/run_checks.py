@@ -1399,8 +1399,86 @@ print('EMBED_OK')
                "同一份报告的副本放进 corpus：须报 max=100.00% 且判定 FAIL、退出码 1",
                "(True, True)", s49)
 
+        # 阶段 50：句式库渲染（1.3.33）。
+        def s50():
+            import subprocess
+            facts = {"topic": "带权图的邻接矩阵与邻接表", "structure": "邻接矩阵和邻接表",
+                     "operations": "创建、输出", "goal": "掌握图的两种存储结构",
+                     "steps": "读入顶点与边、建立存储结构、输出结果",
+                     "detail": "按输入顺序写顶点表与边表", "flow": "每个函数单独调试",
+                     "gain": "对两种存储结构有了具体认识", "insight": "下标基准要先约定",
+                     "caution": "顶点编号基准要统一", "problem": "输出顺序与预期不一致",
+                     "solution": "统一编号基准后重新测试", "advice": "增加最短路径选做"}
+            fp = tmp / "s50_facts.json"
+            fp.write_text(json.dumps(facts, ensure_ascii=False), encoding="utf-8")
+            script = ROOT / "scripts" / "render_sections.py"
+            outs = []
+            for seed in ("7", "7", "8"):
+                o = tmp / ("s50_%s_%d.json" % (seed, len(outs)))
+                r = subprocess.run([sys.executable, str(script), "--facts", str(fp),
+                                    "--seed", seed, "--out", str(o)],
+                                   capture_output=True, text=True, encoding="utf-8",
+                                   errors="replace")
+                outs.append(json.loads(o.read_text(encoding="utf-8")) if o.is_file() else {})
+            a, b, c = outs
+            return (bool(a), a == b, a != c,
+                    "设计思想" in a.get("四_实验设计方案", "")
+                    and "收获" in a.get("六_实验小结", ""))
+        record("阶段50 句式库渲染",
+               "同一 seed 两次结果相同、换 seed 不同；四节含设计思想、六节含收获",
+               "(True, True, True, True)", s50)
+
+        # 阶段 51：标准硬门禁（1.3.33）。
+        def s51():
+            import subprocess
+            script = ROOT / "scripts" / "render_sections.py"
+            gate = ROOT / "scripts" / "standard_gate.py"
+            facts = {
+                "topic": "稀疏矩阵的三元组存储与转置",
+                "structure": "三元组顺序表（按行优先存放非零元的行号、列号与值）",
+                "operations": "创建、输出、普通转置与矩阵乘法",
+                "goal": "掌握稀疏矩阵压缩存储的基本方法，理解三元组表与二维数组在存储开销上的差别",
+                "steps": "按行扫描二维数组，把非零元素的行、列与数值依次写入三元组表，并记录矩阵的行数、列数与非零元个数",
+                "detail": "转置时从头逐列扫描原表，把取到的元素行列互换后依次放进新表，保证结果仍按行优先有序",
+                "flow": "先调试建表与输出，再分别验证转置和乘法的结果",
+                "gain": "对压缩存储用少量非零元加行列定位信息换取空间的思路有了具体认识",
+                "insight": "下标基准和三元组表的行优先顺序必须前后一致，否则输出就会乱",
+                "caution": "创建时应先统计非零元个数再写入，数组下标从 0 开始而题目的行列号从 1 开始",
+                "problem": "最初按原表顺序逐项交换行列，得到的转置表不是按行优先有序的",
+                "solution": "改成按列扫描原表，再把交换行列后的元素依次追加到新表",
+                "advice": "可以增加稀疏矩阵乘法的选做内容，并给出更大规模的测试数据",
+            }
+            fp = tmp / "s51_facts.json"
+            fp.write_text(json.dumps(facts, ensure_ascii=False), encoding="utf-8")
+            sp = tmp / "s51_sec.json"
+            subprocess.run([sys.executable, str(script), "--facts", str(fp),
+                            "--seed", "3", "--out", str(sp)], capture_output=True)
+            data = json.loads(EXAMPLE.read_text(encoding="utf-8-sig"))
+            data.update(json.loads(sp.read_text(encoding="utf-8")))
+            dp = tmp / "s51_data.json"
+            dp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            out_doc = tmp / "s51.docx"
+            B.build(str(dp), out_doc, BASE)
+            r = subprocess.run([sys.executable, str(gate), str(out_doc)],
+                               capture_output=True, text=True, encoding="utf-8",
+                               errors="replace")
+            good = r.returncode == 0 and "standard_gate=PASS" in r.stdout
+            bad = dict(data)
+            bad["六_实验小结"] = bad["六_实验小结"] + "\n综上所述，本实验意义重大。"
+            bp = tmp / "s51_bad.json"
+            bp.write_text(json.dumps(bad, ensure_ascii=False), encoding="utf-8")
+            out_bad = tmp / "s51_bad.docx"
+            B.build(str(bp), out_bad, BASE)
+            rb = subprocess.run([sys.executable, str(gate), str(out_bad)],
+                                capture_output=True, text=True, encoding="utf-8",
+                                errors="replace")
+            return (good, rb.returncode == 1 and "R3" in rb.stdout)
+        record("阶段51 标准硬门禁",
+               "渲染出的合规报告 standard_gate=PASS；六节塞入「综上所述」须 FAIL（R3）且退出码 1",
+               "(True, True)", s51)
+
         lines = [
-            "# 四十九阶段坏样本覆盖表",
+            "# 五十一阶段坏样本覆盖表",
             "",
             "每次修改脚本或基底后重跑 `python tests/run_checks.py`。",
             "",

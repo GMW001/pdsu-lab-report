@@ -104,6 +104,9 @@ python scripts/flowchart.py --spec spec.json --svg flow.svg --dot flow.gv
 
 - 四、六两节先 `pick_variant.py` 选骨架；有本人旧报告时用 `anti_similarity.py --learn` 学 `style_profile.json`，写时按 `style_card.md` 的统计特征写。
 - 生成后跑 `anti_similarity.py --check ... --profile ... [--against 旧稿]`；交出前可 `--corpus <目录>` 全班互查。**只学表达习惯，不抄句子。**
+- 四/六两节用 `render_sections.py --facts facts.json --seed N` 从句式库渲染；
+  提交前必跑 `standard_gate.py report.docx`（PASS 才算完成）。
+
 
 ## 六、许可证
 

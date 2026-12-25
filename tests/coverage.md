@@ -1,4 +1,4 @@
-# 四十九阶段坏样本覆盖表
+# 五十一阶段坏样本覆盖表
 
 每次修改脚本或基底后重跑 `python tests/run_checks.py`。
 
@@ -53,6 +53,8 @@
 | 阶段47 带后缀标题切段 | 附录写成「实验一 描述（graph.cpp）：」时须切出 2 个源码单元，每段从 #include 开始 | (True, True, True) | (True, True, True) | 通过 |
 | 阶段48 文风档案 | learn 写出 profile + card（含四/六两节）；对同一份报告 check 的 style_match=1.00 PASS | (True, True, True) | (True, True, True) | 通过 |
 | 阶段49 相似度审计 | 同一份报告的副本放进 corpus：须报 max=100.00% 且判定 FAIL、退出码 1 | (True, True) | (True, True) | 通过 |
+| 阶段50 句式库渲染 | 同一 seed 两次结果相同、换 seed 不同；四节含设计思想、六节含收获 | (True, True, True, True) | (True, True, True, True) | 通过 |
+| 阶段51 标准硬门禁 | 渲染出的合规报告 standard_gate=PASS；六节塞入「综上所述」须 FAIL（R3）且退出码 1 | (True, True) | (True, True) | 通过 |
 
 ## 说明
 

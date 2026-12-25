@@ -2,6 +2,20 @@
 
 完整变更历史（1.0.0 起）。`SKILL.md` 只保留当前版本摘要，细节都在这里。
 
+## 1.3.33（2026-12-25）
+
+- **新增句式库 + 句式渲染器（受控随机）**：
+  - `references/phrasebook.json`：四节 4 槽（设计思想/算法描述/实验步骤/开发流程）、
+    六节 5 槽（收获/心得/注意事项/存在问题及解决办法/建议），每槽 4–5 条句式骨架；
+  - `scripts/render_sections.py --facts facts.json --seed N --out sections.json`：
+    按 seed 选句、填占位符，四节可带 `experiments` 分块；
+  - 随机只发生在审核过的句式里，措辞永远是实验报告体（无 · / emoji / 排比）。
+- **新增标准硬门禁 `scripts/standard_gate.py`**：R1 四节四维度、R2 六节≥2 维度、
+  R3 AI 腔词表（综上所述/值得注意的是/…）、R4 符号残留、R5 句长≤150、R6 字数；
+  任一 FAIL 退出码 1。此前 content_coverage 只是 WARN，挡不住不合格文本。
+- SKILL.md 新增「第 0.6 步 · 句式库渲染」，第 7 步加入标准硬门禁。
+- 回归扩到 51 阶段（阶段 50 渲染可复现、阶段 51 门禁 PASS/FAIL）。
+
 ## 1.3.32（2026-12-25）
 
 - **新增防雷同工具 `scripts/anti_similarity.py`**（只针对「四、实验设计方案」「六、实验小结」）：

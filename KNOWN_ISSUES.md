@@ -1,4 +1,4 @@
-# 已知缺陷与未验证项（dsa-lab-report 1.3.32）
+# 已知缺陷与未验证项（dsa-lab-report 1.3.33）
 
 > **1.3.31 新增 · 未验证项**：第 5 步的 `compile_codeblocks.py` / `capture_results.py` 只在
 > Windows + Code::Blocks 17（自带 TDM-GCC 5.1.0）实机冒烟通过；其它 IDE 版本、macOS / Linux
@@ -22,11 +22,13 @@
 >
 > **1.3.22 追加修复**：① `flowchart.norm_spec()` 自动扩展画布，回环通道不再被裁；② `--sanitize` 写 `<基底>.titles.json`，自定义基底无需 `--allow-title-mismatch`。
 >
+> **1.3.33 新增**：句式库 `phrasebook.json` + `render_sections.py`；标准硬门禁 `standard_gate.py`。
+>
 > **1.3.32 新增**：`scripts/anti_similarity.py` 防雷同（文风档案 + n-gram 审计 + 班级 corpus）。
 >
 > 状态：**D-01~D-12 全部修复**。
 > 2026-12-03 定版：独立审计 `tests/audit_defects.py` 报「确认缺陷 0 项」，
-> `tests/run_checks.py` 的**四十九阶段**覆盖表在 `tests/coverage.md` 中逐行标注「通过」。
+> `tests/run_checks.py` 的**五十一阶段**覆盖表在 `tests/coverage.md` 中逐行标注「通过」。
 > 本文保留每项缺陷的原始现象与根因作为历史取证，并补上「修复方式 / 验收证据」对照。
 > 完整实测输出、改动范围与回滚方式见 `tests/REGRESSION-1.2.2.md`。
 > 修复分五步完成，每步补专属坏样本并做改前/改后对照；产品代码改动仅限
@@ -290,7 +292,7 @@
 
 ```bash
 python tests/audit_defects.py     # 只读审计：临时目录操作，不改产品文件
-python tests/run_checks.py        # 四十九阶段回归，覆写 tests/coverage.md（只读安装加 --no-write-coverage）
+python tests/run_checks.py        # 五十一阶段回归，覆写 tests/coverage.md（只读安装加 --no-write-coverage）
 python scripts/build_report.py --build --data assets/example_data.json \
        --out out.docx --flowchart assets/flowchart_example.json
 python scripts/build_report.py --verify --docx out.docx   # FAIL 时退出码 1
