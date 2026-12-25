@@ -50,7 +50,18 @@ def _load_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8-sig"))
 
 
-def _fill(pattern, facts):
+def _fill(pattern, facts, rng=None):
+    """Fill a template. A fact may be a str, a list of alternatives (seed picks one),
+    or a list of lists (alternatives for a whole list-valued field)."""
+    if rng is not None:
+        vals = {}
+        for k, v in facts.items():
+            if isinstance(v, list) and v and isinstance(v[0], list):
+                v = rng.choice(v)
+            elif isinstance(v, list) and v:
+                v = rng.choice(v)
+            vals[k] = v
+        facts = vals
     try:
         return pattern.format(**facts)
     except (KeyError, IndexError, ValueError):
@@ -63,7 +74,7 @@ def _choose(rng, slot, facts):
         pats = slot.get(key) if isinstance(slot, dict) else None
         if not pats:
             continue
-        usable = [t for t in (_fill(p, facts) for p in pats) if t]
+        usable = [t for t in (_fill(p, facts, rng) for p in pats) if t]
         if usable:
             return rng.choice(usable)
     return ""
@@ -84,6 +95,10 @@ def render(facts, seed=0, titles=None, book=None):
     for i, exp in enumerate(exps, 1):
         merged = dict(common)
         merged.update(exp)
+        # 嵌套数组 = 整个字段的多个版本（functions / procedure），按 seed 选一个
+        for key, val in list(merged.items()):
+            if isinstance(val, list) and val and isinstance(val[0], list):
+                merged[key] = rng.choice(val)
         name = merged.get("name") or ("实验" + (CN_NUM[i - 1] if i <= len(CN_NUM) else str(i)))
         lines = [str(name)]
         for slot in slots4:
