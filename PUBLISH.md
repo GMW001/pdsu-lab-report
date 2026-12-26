@@ -31,5 +31,6 @@
 ## 四、仓库元信息
 
 - 名称：`pdsu-lab-report`（GitHub 仓库名只允许 ASCII，中文名放在标题/描述里）
-- 描述：平顶山学院人工智能学院/软件学院实验报告助手（别名：PDSU 实验报告助手）
-- topics：`dsh` `agent-skill` `claude-skill` `docx` `ooxml` `lab-report` `pdsu` `pingdingshan-university`
+- 描述：平顶山学院数据结构实验报告助手（领域专用旧版；通用实验报告生成助手见 https://github.com/GMW001/generic-lab-report-skill ）（别名：PDSU 实验报告助手）
+- homepage：https://github.com/GMW001/generic-lab-report-skill
+- topics：`dsh` `agent-skill` `claude-skill` `docx` `ooxml` `lab-report` `pdsu` `pingdingshan-university` `data-structures` `experiment-report` `report-generator` `pycharm`
