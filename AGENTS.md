@@ -11,7 +11,7 @@
 ## 一、快速使用
 
 ```bash
-# 1. 按 references/writing-guide.md 准备 data.json（只需 6 个正文字段；
+# 1. 按 references/writing-guide.md 写正文并准备 data.json（只需 6 个正文字段；
 #    13 个表单格由用户自行填写；三节由 skill 按语言自动补一行环境）
 python scripts/build_report.py --list-fields   # 20 个字段名；build() 只写其中 6 个正文字段
 
@@ -100,12 +100,15 @@ python scripts/flowchart.py --spec spec.json --svg flow.svg --dot flow.gv
 见 `dsh/PLUGIN.md`。本包自带入口说明，**不会自动写入** `~/.dsh`；
 注册需用户显式执行该文件中的复制命令。
 
-## 五·五、防雷同
+## 五·五、写作口径与语言审校（1.4.2）
 
-- 四、六两节先 `pick_variant.py` 选骨架；有本人旧报告时用 `anti_similarity.py --learn` 学 `style_profile.json`，写时按 `style_card.md` 的统计特征写。
-- 生成后跑 `anti_similarity.py --check ... --profile ... [--against 旧稿]`；交出前可 `--corpus <目录>` 全班互查。**只学表达习惯，不抄句子。**
-- 四/六两节用 `render_sections.py --facts facts.json --seed N` 从句式库渲染；
-  提交前必跑 `standard_gate.py report.docx`（PASS 才算完成）。
+- 第四、六节**自己组织完整句子**，先读 `references/writing-guide.md`。不要用句式库、槽位、随机同义词或“每个字段多种说法”拼正文；`references/phrasebook.json` 与 `scripts/render_sections.py` 已删除。
+- 写完后把原文写进 `draft.json`，运行 `scripts/compose_sections.py --draft draft.json --out sections.json` 装配标题、标签与段落。装配器不生成句子、不改写原话。
+- 算法描述与实验步骤逐条编号，统一用 `1. `、`2. `……：`functions` / `procedure` 只写条目正文，由装配器补连续编号；直接写 `data.json` 时自己编号，不能留成无编号行。
+- 四条底线：不编运行输出，不编调试经历，不沿用他人信息，不把“提升能力/奠定基础/通过实验深刻认识到”这类空话当结论。没有实际调试问题就如实写“本次实验未记录到需要单独说明的问题”。
+- 长度、设计思想段长、实验步骤条数**不设硬指标**，不要为过门禁凑字。`standard_gate.py report.docx` 必须 `standard_gate=PASS rules=8 failed=0`；`[info]` 只作参考。
+- `anti_similarity.py` 是可选诊断，不是写作目标。有用户本人旧稿时可看统计偏差，但不得为降低重合率改掉准确的技术表述；不要主动扫描他人的稿子。
+- 生成前自检：正文中能否找到函数名、字段名、循环/边界条件等具体信息？有没有一段删掉后不损失任何内容？有则删。
 
 
 ## 六、许可证

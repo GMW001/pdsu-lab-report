@@ -55,7 +55,7 @@ ls ~/.dsh/skills/dsa-lab-report/SKILL.md
 | `SKILL.md` | 机器可读的 Skill 主入口（frontmatter + 六阶段工作流） |
 | `AGENTS.md` | 给 Codex / DSH 等读 AGENTS.md 的 Agent 的红线与实现坑 |
 | `scripts/` | 全部脚本（`make_report.py` 是推荐入口） |
-| `references/` | 逐格规格、写作指南、附录规范、流程图规范、变体 |
+| `references/` | 逐格规格、写作指南、文风词表、附录规范、流程图规范 |
 | `assets/` | 脱敏基底 docx、示例数据、第四节模板 |
 | `tests/` | 28 阶段回归与缺陷审计（可选，维护用） |
 | `skills/word-flowchart/` | **第三方规范参考**（MIT，含自己的 `SKILL.md`），不是本技能的第二入口 |

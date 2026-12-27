@@ -1,35 +1,23 @@
 ---
 name: dsa-lab-report
-description: （数据结构课程专用旧版/领域包；通用实验报告生成助手见 https://github.com/GMW001/generic-lab-report-skill）数据结构实验报告的内容生成与格式化 Skill。按七阶段流水线工作 - ①了解实验任务与模板要求 ②依题目要求生成实验代码 ③撰写实验设计方案（实验步骤、设计思想、算法描述、开发流程）④把源码与标准程序流程图填入第七项附录 ⑤把真实运行截图按子实验填入第五节实验结果 ⑥生成并填充实验小结（收获、心得体会、注意事项、存在问题及解决办法、建议）⑦去 AI 痕迹并检查格式错误。流程图可导出 SVG、高清 PNG 与原生可编辑 PPTX；Windows + Code::Blocks 环境可生成「左代码 + 右运行结果」紧凑截图。产出与模板逐格一致、正文符合宋体五号固定 20 磅规范的 Word。当用户要求写或生成数据结构实验报告、按模板补全实验设计方案或实验小结、给实验结果补运行截图或用 Code::Blocks 跑一遍并截图、生成实验代码与流程图、给附录加流程图、把流程图导出成 PPT/PPTX/PNG/SVG、去 AI 痕迹、检查报告格式错误时使用。**不适用于**课程设计报告、毕业论文、实习报告或其他课程的实验报告（模板只对应数据结构实验 1-4）；「去 AI 痕迹」只清理 ·、emoji、弯引号等格式符号，不改写措辞，也不提供规避查重或 AIGC 检测的功能。
+description: 数据结构实验报告的内容生成与格式化 Skill。按七阶段流水线工作 - ①了解实验任务与模板要求 ②依题目要求生成实验代码 ③撰写实验设计方案（实验步骤、设计思想、算法描述、开发流程）④把源码与标准程序流程图填入第七项附录 ⑤把真实运行截图按子实验填入第五节实验结果 ⑥生成并填充实验小结（收获、心得体会、注意事项、存在问题及解决办法、建议）⑦语言审校与格式检查。流程图可导出 SVG、高清 PNG 与原生可编辑 PPTX；Windows + Code::Blocks 环境可生成「左代码 + 右运行结果」紧凑截图。产出与模板逐格一致、正文符合宋体五号固定 20 磅规范的 Word。当用户要求写或生成数据结构实验报告、按模板补全实验设计方案或实验小结、给实验结果补运行截图或用 Code::Blocks 跑一遍并截图、生成实验代码与流程图、给附录加流程图、把流程图导出成 PPT/PPTX/PNG/SVG、语言审校（去掉模板腔、空话套话）、检查报告格式错误时使用。**不适用于**课程设计报告、毕业论文、实习报告或其他课程的实验报告（模板只对应数据结构实验 1-4）；文风审校只服务于报告质量，不承诺规避查重或 AIGC 检测；符号清理只清排版符号，不改技术表述。
 agent_created: true
-version: "1.3.42"
+version: "1.4.2"
 license: MIT
 ---
 
 # 数据结构实验报告生成
-
-> [!IMPORTANT]
-> **通用版入口**：本 Skill 是数据结构实验 1–4 的课程专用旧版/领域包；如果任务是**任意课程**实验报告、课程设计、上传新模板，或需要多模板档案、可读字体字号行距确认（如宋体 / 小四 / 固定值 20 磅）、同软件运行截图、Word 自动编号、自动审计与验证，请改用：
-> **👉 [通用实验报告生成助手（Generic Lab Report Skill）](https://github.com/GMW001/generic-lab-report-skill)**
->
-> 通用项目由本 Skill 的流程抽取、演化而来，并在 `domains/pdsu-data-structures/` 保留数据结构领域包。本仓库继续作为数据结构实验 1–4 的专用领域包维护；新用户优先从通用项目开始。两个项目不要混装覆盖同一技能目录。
-
-## 什么是“数据结构实验报告”？为什么引导到通用项目？
-
-本 Skill 针对的是平顶山学院《数据结构与算法》课程实验 1–4 的 Word 报告（实验设计方案、实验结果源码与真实运行截图、实验小结、附录源码与流程图，按固定 golden 模板逐格填充，正文宋体五号、固定 20 磅等）。它把字段、章节、模板规范和专用流水线写死在这门课的一套样本上，因此不适合直接拿去写其他课程或新模板。
-
-通用项目从这套专用流程抽取而来：支持学习任意 DOCX 模板、确认候选部分、保存可复用档案（可保存多个同类型模板）、字体/字号/行距与截图方式确认及中文可读回显、Word 自动编号、通用区域填充、流程图/截图、审计/验证和一键 generate；同时保留本课程领域包。**写数据结构实验 1–4 可以继续用本仓库；任何通用/其他课程/新模板任务去通用项目。**
 
 ## 品牌信息
 
 - 展示名：数据结构实验报告生成
 - 内部名：`dsa-lab-report`
 - 头像风格：蓝色文档 + 表格线稿（本 Skill 不分发图片资产，仅记录风格约定）
-- 定位：七阶段内容生成流水线（了解任务、生成代码、填写实验设计方案、填写第七项附录的代码与流程图、把真实运行截图填入第五节实验结果、生成并填充实验小结、去 AI 痕迹与格式校验），产出可直接提交的 Word。
+- 定位：七阶段内容生成流水线（了解任务、生成代码、填写实验设计方案、填写第七项附录的代码与流程图、把真实运行截图填入第五节实验结果、生成并填充实验小结、语言审校与格式校验），产出可直接提交的 Word。
 
 ## 用途
 
-按用户给的实验任务，逐节创作代码、实验设计方案、附录源码与流程图、第五节的真实运行截图、实验小结，再统一填入从 golden 样本脱敏得到的 Word 基底，生成格式与模板逐格一致、且经过去 AI 痕迹与格式校验的实验报告。
+按用户给的实验任务，逐节创作代码、实验设计方案、附录源码与流程图、第五节的真实运行截图、实验小结，再统一填入从 golden 样本脱敏得到的 Word 基底，生成格式与模板逐格一致、且经过实验报告文风检查与格式校验的 Word。
 
 基底 `assets/report_base.docx` 来自 `<golden-sample>.docx`，只把 20 个可变单元格替换为 `{{字段名}}`。因此：
 
@@ -56,13 +44,13 @@ license: MIT
 - "段前 0 行段后 0 行，检查排版是否合格"
 - "首行缩进 2 字符 / 大纲级别正文文本 / 从左向右 / 文本前后 0 字符"
 
-## 工作流（第 0 步选变体 + 七阶段，严格按序执行）
+## 工作流（写前必读 + 七阶段，严格按序执行）
 
-本 Skill 只做下面这七件事。前六步负责**创作/装配正文内容**，第七步负责**去 AI 痕迹与校验**；所有内容统一写进 `data.json` 的对应字段，最后由 `build_report.py` 一次性逐格填入 Word 基底。不额外收集与任务无关的信息，不改动基底与格式规范。
+本 Skill 只做下面这七件事。前六步负责**创作/装配正文内容**，第七步负责**语言审校与格式校验**；所有内容统一写进 `data.json` 的对应字段，最后由 `build_report.py` 一次性逐格填入 Word 基底。不额外收集与任务无关的信息，不改动基底与格式规范。
 
-**共用数据通道**：`data.json` 为 UTF-8 JSON，**只需 6 个正文字段**：`一_实验目的及要求`、`二_实验内容`、`四_实验设计方案`、`五_实验结果`、`六_实验小结`、`附录`（**三、实验设备与环境由用户自行填写，skill 不写入**，1.3.8 起）。大节字段用 `\n` 分行，**首行必须逐字照抄用户模板对应节的标题**（含括号里的要求文字）。字段与单元格的对应关系：四 = `四_实验设计方案`、六 = `六_实验小结`、七 = `附录`（表 3 行 1 格 1）。逐格规格见 `references/format-spec.md`。
+**共用数据通道**：`data.json` 为 UTF-8 JSON，**只需 6 个正文字段**：`一_实验目的及要求`、`二_实验内容`、`四_实验设计方案`、`五_实验结果`、`六_实验小结`、`附录`（`三_实验设备与环境` 由 `build_report.py` 按附录代码推断语言后自动填一行环境说明；基底/用户已填的内容优先保留）。大节字段用 `\n` 分行，**首行必须逐字照抄用户模板对应节的标题**（含括号里的要求文字）。字段与单元格的对应关系：四 = `四_实验设计方案`、六 = `六_实验小结`、七 = `附录`（表 3 行 1 格 1）。逐格规格见 `references/format-spec.md`。
 
-**表单格一律不碰（1.3.3 起硬规则）**：`学生姓名`、`学号`、`实验成绩`、`专业`、`班级`、`实验日期`、`课程名称`、`任课教师`、`实验名称`、`实验序号`、`实验地点`、`实验台号`、`指导教师` 这 13 个格由用户在 Word / WPS 中自行填写。`data.json` 里即使给了这些键也会被忽略，缺这些键也不报错。排版规范与去 AI 痕迹同样只作用于 6 个正文段，不触碰表单格与「三、实验设备与环境」。
+**表单格一律不碰（1.3.3 起硬规则）**：`学生姓名`、`学号`、`实验成绩`、`专业`、`班级`、`实验日期`、`课程名称`、`任课教师`、`实验名称`、`实验序号`、`实验地点`、`实验台号`、`指导教师` 这 13 个格由用户在 Word / WPS 中自行填写。`data.json` 里即使给了这些键也会被忽略，缺这些键也不报错。排版规范与符号清理同样只作用于 6 个正文段，不触碰表单格；第三节的环境说明按上一条规则处理。
 
 **占位符清零（1.3.4 起）**：脱敏基底里表单格是 `{{学生姓名}}` 这类脚手架标记。`build()` 会把「整格恰好等于 `{{键名}}`」的格清成真正空白，交付件封面与空白纸质表一致；若基底该格填了真实内容（如 `年 月 日`），则逐字保留、绝不动。也就是说 skill 从不写入表单信息，也不留下占位符痕迹。
 
@@ -76,87 +64,20 @@ python "<skill-dir>/scripts/build_report.py" --build --data data.json --out repo
 - 命令都写成单行；PowerShell 直接粘贴同一行即可，不要用行尾 `\` 当续行符（那是 bash 语法）。
 - `data.json`、流程图 spec、附录清单 JSON 允许带 UTF-8 BOM（记事本 / PowerShell 5.1 另存的默认行为），脚本按 `utf-8-sig` 读取；源码文件里的 BOM 也会被剥掉。
 
-### 第 0 步 · 选内容组织变体（1.3.10 起）
+### 第 0 步 · 写前必读（1.4.0）
 
-> ⚠️ **1.3.38 起变体系统停用**：A/B/C 的（1）编号格式与 golden 冲突，且从未接入渲染器。一律按 golden：小节标题 `1. 设计思想`… 保留；算法描述条目与实验步骤不编号。
-
-同一道题多人使用同一个 skill 时，最大的雷同来源是**章节组织方式完全一致**。生成正文前先随机挑一套变体，并记录种子：
-
-```bash
-python "<skill-dir>/scripts/pick_variant.py" --out ./.variant.lock.json
-```
-
-在**用户工作区**里执行（不要把锁文件写进技能目录；`pick_variant.py` 默认会拒绝这种写法）。
-
-- 变体只改**四、六两节的表达方式**；字体、行距、封面、页眉页脚、编号体例全部锁定不变（`format_locked: true`），**附录顺序也不参与变体**（一律「源码 → 流程图」）。
-- 三套变体（A 条目式 / B 整段式 / C 混合式）及各节具体写法见 `references/variants/README.md`。
-- 用 `--seed N` 可复现；`.variant.lock.json` 里存了种子与变体名。
-- 选定后**严格按该变体的表格组织内容，不要混用两套写法**；变体与模板默认写法冲突时（如变体 A 的设计思想分条），**以变体为准**。
-
-需要进一步拉开差异时，用 `scripts/diversify.py`（可选）：
+- 第 3、6 步是写作步骤。**先完整读 `references/writing-guide.md`**，按其中的语言要求自己组织句子。不要寻找句式库，不要用槽位、随机同义词或“每个字段三种说法”来拼正文。
+- 没有真实的调试经历就如实写“本次实验未记录到需要单独说明的问题”，不编“常见错误”；没有真实运行结果就留空并在交付说明中提醒用户补。
+- 长度、段长、步骤条数不设硬指标。`standard_gate.py` 不再因字数、设计思想段长或步骤条数判 FAIL；一句话能说清就不凑段。
+- 写好后把四、六节原文做成 `draft.json`，用下面的脚本装配。装配器只放标题、小标题和段落，不改写原句：
 
 ```bash
-# 代码：按变体的 code_naming 做一致重命名，只换标识符、不改语法结构
-# 覆盖图（ALGraph/MGraph/…）与稀疏矩阵（TSMatrix/Triple/AddSMatrix/…）两套标识符
-python "<skill-dir>/scripts/diversify.py" --code 源码/graph.cpp --style camel --out 源码/graph_camel.cpp
-
-# 文本：data.json 走安全模式——只改 6 个正文键的正文行，跳过每节首行（模板标题必须逐字保留），
-# 写盘前自校验 JSON 合法；专业术语与数值不动
-python "<skill-dir>/scripts/diversify.py" --text data.json --seed 42 --out data_varied.json
+python "<skill-dir>/scripts/compose_sections.py" --draft draft.json --out sections.json
+# 把 sections.json 里的「四_实验设计方案」「六_实验小结」合并进 data.json
 ```
 
-变体文件（`.variant.lock.json`）、`data_varied.json` 都写在工作区；`pick_variant.py` 与
-`run_checks.py` 不会把产物写进技能目录（只读安装下也不会失败）。
-
-### 第 0.5 步 · 个人文风档案（1.3.32 起，可选但推荐）
-
-同一道题、同一个变体，不同人写出来的「四、实验设计方案」「六、实验小结」仍然可能撞句子。
-如果用户有自己的旧报告（或愿意给一份自己写过的文档），先学一份**文风档案**，写这两节时照着它的统计特征写：
-
-```bash
-# 学：只需一次（可给多份本人文档）
-python "<skill-dir>/scripts/anti_similarity.py" --learn 我的旧报告.docx --out style_profile.json --card style_card.md
-
-# 查：每次生成后，把成品和档案比（偏差 > 25% 的指标会标出来）
-python "<skill-dir>/scripts/anti_similarity.py" --check report.docx --profile style_profile.json
-
-# 查：和本人之前交过的稿子比 n-gram 重合（>1% WARN，>5% FAIL）
-python "<skill-dir>/scripts/anti_similarity.py" --check report.docx --profile style_profile.json --against 我的旧报告.docx
-
-# 班级互查：把全班交稿放一个目录，两两比，按重合度排序
-python "<skill-dir>/scripts/anti_similarity.py" --corpus 交稿/ --out similarity.md
-```
-
-- 档案只存**统计量**（段长、句长、分条率、第一人称、连接词、标点），不存原文句子；`style_card.md` 是人/模型看的写作提示。
-- 只对比「四、实验设计方案」「六、实验小结」两节——雷同只会发生在这两节。
-- 没有旧报告就跳过这一步；`--corpus` 需要用户提供别人的稿子（本地计算，不上传）。
-- **只学表达习惯，不抄句子**：文风像可以，措辞不许复用。
-
-### 第 0.6 步 · 句式库渲染（1.3.33 起）
-
-四、六 两节**不要**让模型自由成句。先写 `facts.json`（只填事实），再用脚本从
-`references/phrasebook.json` 的审核过的句式骨架里按 seed 随机选句、填槽：
-
-```bash
-python "<skill-dir>/scripts/render_sections.py" --facts facts.json --seed 7 --out sections.json
-# 把 sections.json 里的「四_实验设计方案」「六_实验小结」两个键合并进 data.json
-```
-
-`facts.json` 需要的键（有哪些写哪些，缺占位符的句式会被跳过）：
-
-```text
-topic, structure, operations, goal, steps, detail, flow,           ← 四节
-gain, insight, caution, problem, solution, advice                ← 六节
-```
-
-- 句式库 9 个槽位（四节 设计思想/算法描述/实验步骤/开发流程；六节 收获/心得/注意事项/问题/建议），每槽 4–5 条骨架；
-- 同一个 seed 结果固定，换 seed 换一套；每次只换措辞，不换事实；
-- `--facts` 里可加 `"experiments": [{...}, ...]`，四节会按「实验一/实验二…」分块渲染——**一道题有几个子实验就写几条**（如创建 / 转置 / 加法乘法 各一条），只写一条就只出一个「实验一」块。
-- `procedure` 写成**数组**时，每项单独一段、**不编号**（6–8 条，golden 体例）；
-- `functions` 写成**数组**时，算法描述逐条输出 `对象名：做法`（**不编号**），可同时给 `structure_code` 贴出存储结构（`structure_code` 也可写成数组给 3 种说法，按 seed 选一条）；
-- `why` / `approach` / `purpose` 三个键驱动设计思想的**三层句**（为什么这样存 → 算法怎么做 → 理解到什么），整段 150–250 字；
-- **每个字段都必须写成数组：每种说法 3 条**（同义改写，事实不变）：渲染时按 seed 逐字段选一条——这是降雷同的主要手段。实测同一份 facts、10 个 seed 的 5-gram 平均重合：1 种说法 91.45% → 2 种 62.64% → **3 种 44.31%**（不同约 56%）。`functions` / `procedure` 写成「数组的数组」（每种说法一整个列表，也要 3 套）。
-- `flow` 必须写成**具体箭头链**，如 `定义结构 → 编写创建函数 → 实现转置 → 代入测试矩阵验证`；模板不会再用「共五个阶段」这种空话。
+`draft.json` 的结构：`四_实验设计方案` 是实验对象数组，每项含 `name`、`design`、`structure_code`、`functions`（字符串数组）、`procedure`（字符串数组）、`flow`；`六_实验小结` 是含 `收获`、`心得体会`、`注意事项`、`存在问题及解决办法`、`建议` 五个字符串键的对象。函数说明、步骤和六节正文都是**作者写好的完整句子**，不是填充槽位。`functions` 与 `procedure` 只写条目正文，不写序号，装配器会自动依次加上 `1. `、`2. `……（已写序号会先去掉再重排）。
+- 四节排成 `实验一 / 1. 设计思想 / 2. 算法描述 / 3. 实验步骤 / 4. 开发流程`；六节固定为五个带标签的自然段（`收获：`……）。格式说明见 `references/writing-guide.md`。
 
 ### 第 1 步 · 了解任务
 
@@ -180,7 +101,7 @@ gain, insight, caution, problem, solution, advice                ← 六节
 - 正文必须覆盖括号里的四项：**实验步骤、设计思想、算法描述、开发流程**；算法描述要与第 2 步代码一致（存储结构、核心算法、时间与空间复杂度）。
 - 推荐结构：**设计思想、算法描述、实验步骤、开发流程**四节，顺序不动（"数据结构设计"已并入算法描述开头，不再单独成节）。
 - **直接套模板，不要从零排版**：复制 `assets/design_section_template.html`（A4 版面，样式与字号已调好；灰色填写提示在屏幕可见、打印自动隐藏）或 `assets/design_section_template.md`，把提示段落替换成实际内容即可。已填好的完整样例见 `assets/design_section_plain_sample.html`（实验二 稀疏矩阵普通转置）。
-- **版式硬规则**（详见 `references/writing-guide.md` §四「版式约定」）：默认沿用 golden 样本结构 `实验一 / 1. 设计思想 / 2. 算法描述 / 3. 实验步骤 / 4. 开发流程`；设计思想一整段（150–250 字，不拆多段、不分点）；算法描述 = `存储结构定义：` + typedef 代码 + 逐条 `对象名：做法`（**不编号**）；实验步骤一行一条、**不编号**、6–8 条；开发流程一行箭头链；代码块与示意图**不加底色、不加边框、不加左侧竖线**，层次只靠等宽字体与缩进；表格非必需。变体系统（A/B/C）已停用。只有出现不同题目（任务一 / 二 / 三）才升级为 `4.1 / 4.1.1`。
+- **版式硬规则**（详见 `references/writing-guide.md`「三、版式和标题」）：默认沿用样本结构 `实验一 / 1. 设计思想 / 2. 算法描述 / 3. 实验步骤 / 4. 开发流程`；设计思想一整段（不拆多段、不分点，长度随内容，不设 150–250 字硬门槛）；算法描述 = `存储结构定义：` + typedef 代码 + **逐条编号**的 `1. 对象名：做法`；实验步骤**逐条编号**为 `1. `、`2. `……，每条一行，条数由内容决定；开发流程一行箭头链；代码块与示意图**不加底色、不加边框、不加左侧竖线**，层次只靠等宽字体与缩进；表格非必需。只有出现不同题目（任务一 / 二 / 三）才升级为 `4.1 / 4.1.1`。
 
 ### 第 4 步 · 填写第七项附录（代码 + 流程图）
 
@@ -250,24 +171,17 @@ python "<skill-dir>/scripts/embed_png.py" --docx report.docx --cell 五_实验�
 ### 第 6 步 · 生成并填充实验小结（六）
 
 - 写进 `六_实验小结` 字段；首行逐字照抄模板的「六、实验小结（包括收获、心得体会、注意事项、存在问题及解决办法、建议等）」。
-- 正文必须**逐项覆盖**括号里的五个维度，缺一不可：
-  1. **收获**：掌握了哪些结构 / 算法，对应到本次实验的具体内容；
-  2. **心得体会**：实现与调试过程中的具体体会，不空泛；
-  3. **注意事项**：编号、边界、溢出、连通性、重边等易错点；
-  4. **存在问题及解决办法**：问题与改法成对写，写清楚怎么定位、怎么改；
-  5. **建议**：对实验内容、指导书或后续改进的建议。
-- 用学生自己的语气平实叙述，不堆套话（综上所述 / 首先其次 / 赋能闭环之类），不喊口号。末道清洗只清符号，**措辞质量由这一步自己把住**。
-- **两种体例二选一**（详见 `references/writing-guide.md` §六）。**选哪个先看第 0 步的变体**，用户明确指定时以用户为准：
-  - **变体 A → 体例 B（两级编号）**；**变体 B → 总述 + 分条**；**变体 C → 分块（收获 / 注意 / 问题 / 改进）**。变体与本节说法冲突时，以变体为准。
-  - **体例 A（默认）**：5 个自然段连续排，每段开头加小标题（`收获：`、`心得体会：`、`注意事项：`、`存在问题及解决办法：`、`建议：`），不加序号，段序为「收获→心得体会→注意事项→存在问题及解决办法→建议」；六节句式库已按此输出。
-  - **体例 B（学生常用体，定稿为两级编号）**：开头一段不带编号的总述，随后四个一级标题 `1. 实验收获与心得` `2. 注意事项` `3. 存在问题与解决方法` `4. 改进建议`（**编号后一个半角空格、末尾不加冒号**），每个标题下用 `（1）（2）…` 全角括号分条、一条一段、段间不空行；第 3、4 节每条以「问题名：」「短标签：」开头。每节 3～7 条，每条 40～110 字。用户说「添加编号」时就是指这一层。若某节只写一整段，则降级为 `1.实验收获与心得：` ＋一段，同一篇里两种粒度不混用。
-  - 用户若贴了自己学校的样稿，**以样稿的标题措辞与顺序为准**，但要把样稿里的编号缺失、冒号缺失补齐，不照抄笔误。
+- 先重读 `references/writing-guide.md`「四、各节写什么 → 六、实验小结」。正文固定写五个标签，段首分别是 **收获：**、**心得体会：**、**注意事项：**、**存在问题及解决办法：**、**建议：**；五个标签不加序号、不空行，标签不加粗。
+- 每段写什么：具体的技术收获；实现或调试中的具体体会；本次实验的易错点及检查方法；实际遇到的问题及改法（没有就如实说明，不虚构）；对测试数据或算法的具体改进建议。
+- `存在问题及解决办法：` 标签独占一行，下面按实际发生的问题分写，每个问题用 `1. `、`2. ` 编号作段落小标题（独占一行、写明问题要点），编号下写一段完整说明，交代现象与原因和解决办法；不把多个问题挤成一段，也不把现象、办法拆成两行平铺，不写只有现象没有解决办法或“若……应检查……”的通用排查建议，不补写没有实际运行依据的测试输出或验证结论。
+- 用平实的报告语言，不用“通过本次实验，我深刻认识到……”这类套话，不空泛评价、不自我表扬、不喊口号，也不为凑字数重复前文。五段不必等长，总字数不设下限。
+- 可直接写进 `data.json`，也可写进 `draft.json` 后由 `compose_sections.py` 添加五个标签。
 
-### 第 7 步 · 去 AI 痕迹 + 检查格式错误
+### 第 7 步 · 语言审校 + 检查格式错误
 
-- **标准硬门禁**：`python "<skill-dir>/scripts/standard_gate.py" report.docx` 必须输出 `standard_gate=PASS rules=10 failed=0`（R1 四节四维度 / R2 六节≥2 维度 / R3 AI 腔词表 / R4 符号残留 / R5 句长≤150 / R6 字数 / R7 设计思想 150–250 字 / R8 步骤 6–8 条 / R9 步骤不编号 / R10 算法描述不编号+存储结构）。FAIL 就回到第 3、6 步改写，改到过为止。
-- **相似度自检（防雷同）**：`python "<skill-dir>/scripts/anti_similarity.py" --check report.docx --profile style_profile.json --against <本人旧稿>`；没有档案时可只跑 `--corpus <交稿目录>`。`overlap[...] ... PASS` 才算过；WARN 换表达重写该段，FAIL 必须重写。
-- **去 AI 痕迹（只清格式符号）**：清的是 `·`、emoji、弯引号、NBSP、成对 `**加粗**` 这类**排版痕迹**，**不改写措辞**，也不是用来规避查重或 AIGC 检测的——措辞质量由第 6 步自己把住。`--build` 默认已在写盘前自动清洗，也可对已有成品补跑：
+- **标准门禁**：`python "<skill-dir>/scripts/standard_gate.py" report.docx` 必须输出 `standard_gate=PASS rules=8 failed=0`（R1 四节四维度 / R2 六节五标签 / R3 空话套话 / R4 符号残留 / R5 句长≤100 / R6 重复句 / R7 实验步骤编号 / R8 算法描述编号+存储结构）。字数、段长、步骤条数只打印 `[info]`，不参与 PASS/FAIL。FAIL 后按 `references/writing-guide.md` 改写对应句子和段落，不要靠换同义词或加字数应付。
+- **可选的相似度自检**：有本人旧报告时，可用 `python "<skill-dir>/scripts/anti_similarity.py" --check report.docx --profile style_profile.json --against <本人旧稿>` 查看统计量偏差。它只是诊断，不是写作目标；不要为了降低重合率换掉准确的技术表述。不要主动扫描他人的交稿。
+- **符号清理（只清格式符号）**：清的是 `·`、emoji、弯引号、NBSP、成对 `**加粗**` 这类**排版痕迹**，**不改写措辞**。它们不是语言风格问题，也不能用来规避查重或 AIGC 检测；措辞按 `references/writing-guide.md` 在第 3、6 步写好。`--build` 默认已在写盘前自动清洗，也可对已有成品补跑：
 
 ```bash
 python scripts/build_report.py --deai --docx report.docx --backup
@@ -282,7 +196,7 @@ python scripts/build_report.py --deai --docx report.docx --strict
 python scripts/build_report.py --verify --docx report.docx
 ```
 
-  必须看到：`tables=3 rows=[9, 2, 1]`、6 正文字段内容正确（三、实验设备与环境留空）、13 表单格为空白（占位符已清）或基底真实内容原样、`preserved=OK`（非正文部件逐字节保留；嵌 PNG 流程图新增的 `word/media/*`、`word/_rels/document.xml.rels`、`[Content_Types].xml` 会单独列为 `embedded-image parts (expected)`）、`flowchart_images=+N`（附录插了几张图，应等于 `--figure` 的条数）、`section_titles=PASS checked=6`（六节首行逐字等于模板标题）、`content_coverage=PASS sections=3 below=0`（`四` 要覆盖设计思想/算法描述/实验步骤/开发流程，`六` 至少命中 2 个维度；这是**提示项**，`WARN` 不影响 verdict）、`typography=PASS violations=0`（中文宋体 / 西文 TNR / 五号 / 固定 20 磅 / 段前后 0 行）、`deai_residual=CLEAN kinds=0 hits=0`，最后一行必须是 `verdict=PASS`。用了临时基底时同样带 `--base`。
+  必须看到：`tables=3 rows=[9, 2, 1]`、6 正文字段内容正确（第三节按基底、数据或语言推断得到的实际内容）、13 表单格为空白（占位符已清）或基底真实内容原样、`preserved=OK`（非正文部件逐字节保留；嵌 PNG 流程图新增的 `word/media/*`、`word/_rels/document.xml.rels`、`[Content_Types].xml` 会单独列为 `embedded-image parts (expected)`）、`flowchart_images=+N`（附录插了几张图，应等于 `--figure` 的条数）、`section_titles=PASS checked=6`（六节首行逐字等于模板标题）、`content_coverage=PASS sections=3 below=0`（`四` 要覆盖设计思想/算法描述/实验步骤/开发流程，`六` 至少命中 2 个维度；这是**提示项**，`WARN` 不影响 verdict）、`typography=PASS violations=0`（中文宋体 / 西文 TNR / 五号 / 固定 20 磅 / 段前后 0 行）、`deai_residual=CLEAN kinds=0 hits=0`，最后一行必须是 `verdict=PASS`。用了临时基底时同样带 `--base`。
   用自定义基底且标题措辞不同时，`--build` 与 `--verify` **都要**带 `--allow-title-mismatch`（1.3.16 起 verify 也认这个开关，输出 `section_titles=SKIP(--allow-title-mismatch, custom base titles accepted)`）；不带开关时仍是逐字严格校验、FAIL 并以 1 退出。**1.3.22 起**：`--sanitize` 会在基底旁写 `<基底>.titles.json` 记录原标题，`build` / `verify` 自动采用，用 sanitize 生成的基底通常不再需要这个开关。
   `flowchart_vml_groups` 只是兼容旧路径的诊断值：PNG 嵌图时恒为 `0`，VML 路径才是 `1`，不要拿它当验收门槛；判断「附录有没有图」看 `flowchart_images`。
   `--verify` 现在会在任一 FAIL 时以退出码 1 结束，`verdict=FAIL failed=...` 会列出失败项；不再需要人眼逐行数绿灯。
@@ -344,7 +258,7 @@ python scripts/build_report.py --verify --docx assets/report_base.docx
 
 ## 自检
 
-- `tests/coverage.md`：三十阶段坏样本实测与覆盖表（含流程图、连接点与回环路由、保留部件、正文排版与段落缩进/大纲/方向、末道去 AI 痕迹、首行契约与 verify 退出码、一条命令出成品、嵌图原子写、SVG 限高、文本差异化安全模式）。
+- `tests/coverage.md`：五十五阶段坏样本实测与覆盖表（含流程图、连接点与回环路由、保留部件、正文排版与段落缩进/大纲/方向、格式符号清理、首行契约与 verify 退出码、一条命令出成品、嵌图原子写、SVG 限高、原文装配、文风门禁与示例自检）。
 - `tests/REGRESSION-1.2.2.md`：1.2.2 定版回归证据汇总（11 项缺陷前后对照、改动范围、全量实测输出）。
 - `KNOWN_ISSUES.md`（根目录）：缺陷的修复状态与未验证项（含 1.3.12 的首行校验与编码修复）。
 - `CHANGELOG.md`（根目录）：1.0.0 起的完整变更历史；本文件只留当前版本摘要。
@@ -354,7 +268,7 @@ python scripts/build_report.py --verify --docx assets/report_base.docx
 
 ## 版本历史
 
-当前 **1.3.42**（新增通用实验报告生成助手入口与“为什么引导到通用项目”的说明；不改变数据结构实验 1–4 的流水线与模板）。完整历史见 `CHANGELOG.md`。
+当前 **1.4.2**（移除示例中虚构的调试问题；写作口径与 1.4.1 相同）。完整历史见 `CHANGELOG.md`。
 
 - **1.3.32**：新增 `scripts/anti_similarity.py`（防雷同）——`--learn` 学个人文风档案、`--check` 比对文风偏离与 n-gram 重合、`--corpus` 班级两两审计；阶段 48/49。
 - **1.3.31**：新增「第 5 步 · 填写实验结果（五）」与 `references/result-section.md`（默认只写小标题 + 截图、用户可指定才写文字、绝不编造运行结果）；新增 `scripts/compile_codeblocks.py`（g++ 驱动失效自动降级 cc1plus→as→ld）、`scripts/capture_results.py`、`scripts/win_capture.py`；description / 定位 / 阶段编号 / 交叉引用 / 资源 / 安全边界同步。
@@ -388,22 +302,20 @@ python scripts/build_report.py --verify --docx assets/report_base.docx
 - `scripts/compile_codeblocks.py`：Windows + Code::Blocks 自带 MinGW 下编译实验源码并采集真实运行输出（`--src-dir` / `--bin-dir` / `--input NAME=TEXT`），`g++` 驱动失效时自动降级 `cc1plus → as → ld`；产出 `<name>.exe` 与 `<name>_output.txt`。
 - `scripts/capture_results.py`：生成「左 Code::Blocks 代码 + 右 `cb_console_runner.exe` 运行结果」紧凑并排 PNG（`--src-dir` 纯 ASCII / `--bin-dir` / `--out-dir` / `--job NAME[=INPUT]` 可重复）；依赖同目录的 `win_capture.py`。
 - `scripts/win_capture.py`：纯 ctypes 截图工具（BitBlt / `PrintWindow(PW_RENDERFULLCONTENT)` + 手写 PNG），零依赖，`capture_results.py` 的底层模块，也可单独 `python win_capture.py out.png` 抓全屏。
-- `scripts/anti_similarity.py`：**防雷同**（1.3.32 起）——`--learn` 学个人文风档案、`--check` 比对文风与 n-gram 重合、`--corpus` 班级两两审计；只统计四/六两节，只存统计量不存原文。
-- `scripts/render_sections.py`：按 seed 从 `references/phrasebook.json` 渲染四/六两节（`--facts facts.json --seed N --out sections.json`）。
-- `scripts/standard_gate.py`：实验报告标准硬门禁（R1–R10，FAIL 退出码 1）。
-- `references/phrasebook.json`：四节 4 槽 + 六节 5 槽的句式骨架库（9 槽 × 4–5 条）。
+- `scripts/anti_similarity.py`：**可选的文风诊断**——`--learn` 学个人文风档案、`--check` 比对文风统计量与 n-gram 重合、`--corpus` 只供用户明确要求时做班级互查；只统计四/六两节，只存统计量不存原文。
+- `scripts/compose_sections.py`：按作者原文装配四/六两节（`--draft draft.json --out sections.json`）；只放标题和段落，不改写句子。
+- `scripts/standard_gate.py`：实验报告文风与格式门禁（R1–R8，硬项 FAIL 退出码 1；字数、段长、步骤条数仅打印 `[info]` 参考，不参与判定）。
+- `references/style-lexicon.json`：`standard_gate.py` 的空话、套话与模板腔检测词表。
 - `serialize_document()`（在 `build_report.py`）：序列化时补回 `mc:Ignorable` 引用的 xmlns 声明，防止 Word 判文件损坏。
 - `scripts/model_diagram/`：内置的流程图渲染器（来自 `flowchart-model-diagram` v1.0.0），提供 PNG/PPTX 输出与文本度量；两处对边标签的向后兼容改动见其 `SOURCE.md`。
 - `assets/report_base.docx`：脱敏后的 golden 基底。
-- `assets/example_data.json`：脱敏示例数据。
+- `assets/example_data.json`：脱敏示例数据（正文按 1.4.1 写作口径重写，可作完整样例）。
 - `assets/flowchart_example.json`：复刻示例图的流程图 spec（1.2.1 起「结束」居中下方、默认无红色标题）。
 - `assets/design_section_template.html` / `.md`：第四节「实验设计方案」**可直接填写的模板**（1.2.5 起）。HTML 版为 A4 版面，灰色 `.hint` 填写提示打印时自动隐藏；含三个子实验槽位与四节骨架。
 - `assets/design_section_plain_sample.html`：单一实验的**已填样例**（实验二 稀疏矩阵普通转置）。
-- `assets/design_section_sample.html`：多题目场景的版式参考（`4.1 / 4.1.1` 三级编号）。
 - `references/project-card.md`：实验 1-4 原始要求。
 - `references/format-spec.md`：逐格格式规格与标题怪癖。
-- `references/writing-guide.md`：写作指南与诚信红线。
-- `references/sample_fulltext.md`：golden 样本全文。
+- `references/writing-guide.md`：实验报告写作指南、改法对照与诚信底线（第 3、6 步前必读）。
 - `references/flowchart-standard.md`：GB/T 1526 标准程序流程图规范。
 - `references/appendix-spec.md`：**第七项附录的内容边界与出图规范**——只保留标题/流程图/源码、代码注释政策（每函数一行、4%～8%）、A4 尺寸换算、SVG/PNG/PPTX 三格式用法、交付前自检清单。
 - `references/result-section.md`：**第五节实验结果的内容边界与操作步骤**——默认只写小标题 + 真实运行截图、不写描述文字；左代码右 Code::Blocks 运行结果的截图规范；编译→截图→嵌入→校验四步命令与交付自检清单。

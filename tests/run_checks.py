@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Twenty-stage bad-sample self-check for dsa-lab-report.
+"""Bad-sample regression checks for dsa-lab-report (55 stages).
 
 Each check uses its own bad sample and records evidence in tests/coverage.md.
 No third-party dependencies; all outputs are temporary and cleaned up.
@@ -1399,142 +1399,207 @@ print('EMBED_OK')
                "同一份报告的副本放进 corpus：须报 max=100.00% 且判定 FAIL、退出码 1",
                "(True, True)", s49)
 
-        # 阶段 50：句式库渲染（1.3.33）。
+        # v1.4.1 的原文装配测试数据：全部是作者已写好的完整句子，不含模板选句。
+        clean_exp = {
+            "name": "实验一",
+            "design": "本实验用三元组顺序表保存稀疏矩阵，只记录非零元素的行号、列号和值。",
+            "structure_code": "typedef struct{\n    int row,col,val;\n}Triple;\ntypedef struct{\n    Triple data[MAXSIZE];\n    int mu,nu,tu;\n}TSMatrix;",
+            "functions": [
+                "CreateMatrix：按行优先扫描二维数组；元素不为 0 时写入 data[tu]，然后执行 tu++。",
+                "PrintTSMatrix：输出 mu、nu、tu，再逐项输出三元组的 row、col、val。",
+            ],
+            "procedure": [
+                "定义 Triple、TSMatrix 和 MAXSIZE。",
+                "编写 CreateMatrix。",
+                "编写 PrintTSMatrix。",
+                "用一个 4×4 矩阵调用两个函数。",
+                "对照输入矩阵核对三元组。",
+            ],
+            "flow": "定义结构体 → 编写建表函数 → 编写输出函数 → 调用并核对结果。",
+        }
+        clean_draft = {
+            "四_实验设计方案": [clean_exp],
+            "六_实验小结": {
+                "收获": "学会用三元组顺序表存储非零元素，并分清了 data 下标与 row、col 编号的差别。",
+                "心得体会": "CreateMatrix 的循环按行优先扫描，PrintTSMatrix 用 tu 作为循环上界。",
+                "注意事项": "data 下标从 0 开始，row、col 从 1 开始，tu 要与非零元个数一致。",
+                "存在问题及解决办法": "本次实验未记录到需要单独说明的问题。",
+                "建议": "可以补一组全零矩阵，检查 tu 是否为 0。",
+            },
+        }
+
+        # 阶段 50：原文装配（1.4.1）。只放标题和段落；函数说明与步骤自动编号。
         def s50():
             import subprocess
-            facts = {"topic": "带权图的邻接矩阵与邻接表", "structure": "邻接矩阵和邻接表",
-                     "operations": "创建、输出", "goal": "掌握图的两种存储结构",
-                     "steps": "读入顶点与边、建立存储结构、输出结果",
-                     "detail": "按输入顺序写顶点表与边表", "flow": "每个函数单独调试",
-                     "gain": "对两种存储结构有了具体认识", "insight": "下标基准要先约定",
-                     "caution": "顶点编号基准要统一", "problem": "输出顺序与预期不一致",
-                     "solution": "统一编号基准后重新测试", "advice": "增加最短路径选做"}
-            fp = tmp / "s50_facts.json"
-            fp.write_text(json.dumps(facts, ensure_ascii=False), encoding="utf-8")
-            script = ROOT / "scripts" / "render_sections.py"
-            outs = []
-            for seed in ("7", "7", "8"):
-                o = tmp / ("s50_%s_%d.json" % (seed, len(outs)))
-                r = subprocess.run([sys.executable, str(script), "--facts", str(fp),
-                                    "--seed", seed, "--out", str(o)],
-                                   capture_output=True, text=True, encoding="utf-8",
-                                   errors="replace")
-                outs.append(json.loads(o.read_text(encoding="utf-8")) if o.is_file() else {})
-            a, b, c = outs
-            return (bool(a), a == b, a != c,
-                    "设计思想" in a.get("四_实验设计方案", "")
-                    and "收获" in a.get("六_实验小结", ""))
-        record("阶段50 句式库渲染",
-               "同一 seed 两次结果相同、换 seed 不同；四节含设计思想、六节含收获",
+            script = ROOT / "scripts" / "compose_sections.py"
+            dp = tmp / "s50_draft.json"
+            dp.write_text(json.dumps(clean_draft, ensure_ascii=False), encoding="utf-8")
+            op = tmp / "s50_sections.json"
+            r = subprocess.run([sys.executable, str(script), "--draft", str(dp),
+                                "--out", str(op)], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace")
+            out = json.loads(op.read_text(encoding="utf-8")) if op.is_file() else {}
+            four = out.get("四_实验设计方案", "")
+            six = out.get("六_实验小结", "")
+            lines = four.splitlines()
+            numbered_functions = ["%d. %s" % (i, x) for i, x in enumerate(clean_exp["functions"], 1)]
+            numbered_procedure = ["%d. %s" % (i, x) for i, x in enumerate(clean_exp["procedure"], 1)]
+            exact = (clean_exp["structure_code"] in four
+                     and all(x in lines for x in [clean_exp["design"], *numbered_functions,
+                                                   *numbered_procedure, clean_exp["flow"]]))
+            labels = all(("\n" + label + "：") in six for label in
+                         ("收获", "心得体会", "注意事项", "存在问题及解决办法", "建议"))
+            # 旧的 --facts 入口必须失败，不能悄悄退回句式库。
+            old = subprocess.run([sys.executable, str(script), "--facts", str(dp)],
+                                 capture_output=True, text=True, encoding="utf-8",
+                                 errors="replace")
+            return (r.returncode == 0, exact, labels, old.returncode != 0)
+        record("阶段50 原文装配",
+               "compose_sections 原样装配 design/structure_code/flow，为 functions 与 procedure 自动补 1..n 编号；六节带五个标签；旧 --facts 入口不再可用",
                "(True, True, True, True)", s50)
 
-        # 阶段 51：标准硬门禁（1.3.33）。
+        # 阶段 51：文风门禁（1.4.1）。短而干净的正文应 PASS，不再因字数不足 FAIL。
         def s51():
             import subprocess
-            script = ROOT / "scripts" / "render_sections.py"
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import compose_sections as C
             gate = ROOT / "scripts" / "standard_gate.py"
-            facts = {
-                "topic": "稀疏矩阵的三元组存储与转置",
-                "structure": "三元组顺序表（按行优先存放非零元的行号、列号与值）",
-                "operations": "创建、输出、普通转置与矩阵乘法",
-                "goal": "掌握稀疏矩阵压缩存储的基本方法，理解三元组表与二维数组在存储开销上的差别",
-                "steps": "按行扫描二维数组，把非零元素的行、列与数值依次写入三元组表，并记录矩阵的行数、列数与非零元个数",
-                "detail": "转置时从头逐列扫描原表，把取到的元素行列互换后依次放进新表，保证结果仍按行优先有序",
-                "flow": "先调试建表与输出，再分别验证转置和乘法的结果",
-                "gain": "对压缩存储用少量非零元加行列定位信息换取空间的思路有了具体认识",
-                "insight": "下标基准和三元组表的行优先顺序必须前后一致，否则输出就会乱",
-                "caution": "创建时应先统计非零元个数再写入，数组下标从 0 开始而题目的行列号从 1 开始",
-                "problem": "最初按原表顺序逐项交换行列，得到的转置表不是按行优先有序的",
-                "solution": "改成按列扫描原表，再把交换行列后的元素依次追加到新表",
-                "advice": "可以增加稀疏矩阵乘法的选做内容，并给出更大规模的测试数据",
-            }
-            facts["structure_code"] = "typedef struct{ int row,col,val; }Triple;"
-            facts["functions"] = ["创建稀疏矩阵：遍历二维数组，把非零元依次写入三元组表",
-                                   "打印三元组：输出矩阵的规模与每个三元组"]
-            facts["procedure"] = ["读入矩阵的行列数与非零元个数",
-                                   "初始化三元组表的 mu、nu 并把 tu 清零",
-                                   "逐行扫描二维数组并写入非零元",
-                                   "调用打印函数输出三元组",
-                                   "对照原矩阵核对结果"]
-            fp = tmp / "s51_facts.json"
-            fp.write_text(json.dumps(facts, ensure_ascii=False), encoding="utf-8")
-            sp = tmp / "s51_sec.json"
-            subprocess.run([sys.executable, str(script), "--facts", str(fp),
-                            "--seed", "3", "--out", str(sp)], capture_output=True)
-            data = json.loads(EXAMPLE.read_text(encoding="utf-8-sig"))
-            data.update(json.loads(sp.read_text(encoding="utf-8")))
-            dp = tmp / "s51_data.json"
-            dp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-            out_doc = tmp / "s51.docx"
-            B.build(str(dp), out_doc, BASE)
-            r = subprocess.run([sys.executable, str(gate), str(out_doc),
-                                "--min-four", "150", "--min-six", "80",
-                                "--min-design", "0", "--min-steps", "0", "--max-steps", "99"],
+            good = dict(base_data)
+            good.update(C.compose(clean_draft))
+            gp = tmp / "s51_good.json"
+            gp.write_text(json.dumps(good, ensure_ascii=False), encoding="utf-8")
+            good_doc = tmp / "s51_good.docx"
+            B.build(gp, good_doc, BASE)
+            r = subprocess.run([sys.executable, str(gate), str(good_doc)],
                                capture_output=True, text=True, encoding="utf-8",
                                errors="replace")
-            good = r.returncode == 0 and "standard_gate=PASS" in r.stdout
-            rd = subprocess.run([sys.executable, str(gate), str(out_doc)],
-                                capture_output=True, text=True, encoding="utf-8",
-                                errors="replace")
-            strict_default = rd.returncode == 1 and "R6" in rd.stdout
-            bad = dict(data)
-            bad["六_实验小结"] = bad["六_实验小结"] + "\n综上所述，本实验意义重大。"
+            good_ok = (r.returncode == 0
+                       and "standard_gate=PASS rules=8 failed=0" in r.stdout
+                       and "[info] 字数" in r.stdout)
+            bad = json.loads(json.dumps(good, ensure_ascii=False))
+            bad["六_实验小结"] += "\n综上所述，本实验意义重大。"
             bp = tmp / "s51_bad.json"
             bp.write_text(json.dumps(bad, ensure_ascii=False), encoding="utf-8")
-            out_bad = tmp / "s51_bad.docx"
-            B.build(str(bp), out_bad, BASE)
-            rb = subprocess.run([sys.executable, str(gate), str(out_bad),
-                                 "--min-four", "150", "--min-six", "80",
-                                "--min-design", "0", "--min-steps", "0", "--max-steps", "99"],
+            bad_doc = tmp / "s51_bad.docx"
+            B.build(bp, bad_doc, BASE)
+            rb = subprocess.run([sys.executable, str(gate), str(bad_doc)],
                                 capture_output=True, text=True, encoding="utf-8",
                                 errors="replace")
-            return (good, rb.returncode == 1 and "R3" in rb.stdout, strict_default)
-        record("阶段51 标准硬门禁",
-               "渲染出的合规报告在放宽字数门槛后 PASS；默认门槛下不足 1200/400 字须 FAIL R6；"
-               "六节塞入「综上所述」须 FAIL（R3）且退出码 1",
-               "(True, True, True)", s51)
+            return (good_ok, rb.returncode == 1 and "[FAIL] R3" in rb.stdout)
+        record("阶段51 文风硬门禁",
+               "短篇干净正文在 1.4.1 门禁下 PASS（字数只打 info）；追加「综上所述」须 FAIL R3 且退出码 1",
+               "(True, True)", s51)
 
-        # 阶段 52：procedure 数组逐条换行 + flow 必须带 {flow}（1.3.35）。
+        # 阶段 52：多个子实验的原文分块、步骤逐行、flow 原样保留。
         def s52():
             sys.path.insert(0, str(ROOT / "scripts"))
-            import render_sections as R
-            facts = {"topic": "稀疏矩阵的转置", "structure": "三元组顺序表",
-                     "operations": "转置", "goal": "掌握转置", "steps": "按列扫描",
-                     "detail": "行列互换", "flow": "定义结构 → 建表 → 按列扫描转置 → 输出验证",
-                     "gain": "理解了转置", "insight": "有序很重要", "caution": "编号从 1 起",
-                     "problem": "结果无序", "solution": "按列扫描", "advice": "加测试数据",
-                     "procedure": ["读入矩阵的行列数", "建立三元组表", "按列扫描完成转置"]}
-            out = R.render(facts, 1)
-            four = out["四_实验设计方案"]
-            numbered = ("\n读入矩阵的行列数\n建立三元组表\n按列扫描完成转置"
-                        in four)
-            flow_ok = "定义结构 → 建表 → 按列扫描转置 → 输出验证" in four
-            generic = "共五个阶段" not in four
-            return (numbered, flow_ok, generic)
-        record("阶段52 步骤换行与 flow",
-               "procedure 数组渲染成三条独立段落（golden 不编号）；flow 箭头链必须出现在正文里",
-               "(True, True, True)", s52)
+            import compose_sections as C
+            two = json.loads(json.dumps(clean_draft, ensure_ascii=False))
+            second = json.loads(json.dumps(clean_exp, ensure_ascii=False))
+            second["name"] = "实验二"
+            second["design"] = "本实验用三列循环计算矩阵乘法，结果只保存非零项。"
+            second["functions"] = ["MultTSMatrix：三层循环累加 a 的第 i 行与 b 的第 j 列。"]
+            second["procedure"] = ["定义结果三元组。", "逐位置累加。", "写入非零项。"]
+            second["flow"] = "定义结构体 → 三重循环 → 写入非零项 → 核对结果。"
+            two["四_实验设计方案"].append(second)
+            out = C.compose(two)["四_实验设计方案"]
+            lines = out.splitlines()
+            blocks = out.count("1. 设计思想") == 2 and "\n实验二\n" in out
+            numbered_steps = ["%d. %s" % (i, x) for i, x in enumerate(second["procedure"], 1)]
+            steps_exact = all(x in lines for x in numbered_steps)
+            flow_exact = second["flow"] in lines
+            no_bare_lines = not any(line in second["procedure"] for line in lines)
+            return (blocks, steps_exact, flow_exact, no_bare_lines)
+        record("阶段52 多实验分块与原文保真",
+               "两个实验各有一套四节；procedure 按 1..n 编号、每条独占一行；flow 原样出现",
+               "(True, True, True, True)", s52)
 
-        # 阶段 53：structure_code 数组 → 按 seed 选一条，不能 str(list)（1.3.40）。
+        # 阶段 53：装配器拒绝旧的“多说法数组”和缺键，不把 list repr 写进正文。
         def s53():
             sys.path.insert(0, str(ROOT / "scripts"))
-            import render_sections as R
-            codes = ["typedef struct{ int a; }A;", "typedef struct{ int b; }B;", "typedef struct{ int c; }C;"]
-            facts = {"topic": "测试", "structure": "结构", "why": "因为", "approach": "先做", "purpose": "理解",
-                     "flow": "甲 → 乙 → 丙", "gain": "收获", "insight": "心得", "caution": "注意",
-                     "problem": "问题", "solution": "办法", "advice": "建议",
-                     "functions": ["函数甲：做甲", "函数乙：做乙"], "structure_code": codes}
-            four = R.render(facts, 5)["四_实验设计方案"]
-            not_list = "['" not in four and '["' not in four
-            chosen = sum(1 for c in codes if c in four) == 1
-            has_head = "存储结构定义：" in four
-            return (not_list, chosen, has_head)
-        record("阶段53 structure_code 数组",
-               "structure_code 给 3 种说法时按 seed 选一条 C 代码，绝不能把 list 的 repr 贴进正文",
+            import compose_sections as C
+
+            def fails(mutator):
+                d = json.loads(json.dumps(clean_draft, ensure_ascii=False))
+                mutator(d)
+                try:
+                    C.compose(d)
+                except ValueError:
+                    return True
+                return False
+
+            nested = fails(lambda d: d["四_实验设计方案"][0].update(
+                {"functions": [["CreateMatrix：甲"], ["CreateMatrix：乙"]]}))
+            missing = fails(lambda d: d["四_实验设计方案"][0].pop("design"))
+            list_code = fails(lambda d: d["四_实验设计方案"][0].update(
+                {"structure_code": ["typedef int A;", "typedef int B;"]}))
+            return (nested, missing, list_code)
+        record("阶段53 装配器拒绝嵌套说法/缺键",
+               "functions 为嵌套数组、structure_code 为数组、缺 design 均须抛 ValueError，不静默取随机项",
                "(True, True, True)", s53)
 
+        # 阶段 54：空话、超长句、重复句、实验步骤缺编号、算法描述缺编号分别触发 R3/R5/R6/R7/R8。
+        def s54():
+            import subprocess
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import compose_sections as C
+            gate = ROOT / "scripts" / "standard_gate.py"
+            base = dict(base_data)
+            base.update(C.compose(clean_draft))
+
+            def runs_bad(mutator, rule):
+                d = json.loads(json.dumps(base, ensure_ascii=False))
+                mutator(d)
+                dp = tmp / ("s54_%s.json" % rule)
+                dp.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+                dp_doc = tmp / ("s54_%s.docx" % rule)
+                B.build(dp, dp_doc, BASE)
+                r = subprocess.run([sys.executable, str(gate), str(dp_doc)],
+                                   capture_output=True, text=True, encoding="utf-8",
+                                   errors="replace")
+                return r.returncode == 1 and ("[FAIL] " + rule) in r.stdout
+
+            cliché = runs_bad(lambda d: d.__setitem__(
+                "四_实验设计方案", d["四_实验设计方案"] + "\n本次实现不仅节省空间，而且便于输出。"), "R3")
+            long_sent = runs_bad(lambda d: d.__setitem__(
+                "四_实验设计方案", d["四_实验设计方案"] + "\n" + "这是一条用于测试句长上限的很长句子" + "内容" * 60 + "。"), "R5")
+            dup_text = "这一句在第四节和第六节中完全相同，用来检查重复句门禁。"
+            dup = runs_bad(lambda d: (d.__setitem__("四_实验设计方案", d["四_实验设计方案"] + "\n" + dup_text),
+                                       d.__setitem__("六_实验小结", d["六_实验小结"] + "\n" + dup_text)), "R6")
+            no_step_no = runs_bad(lambda d: d.__setitem__(
+                "四_实验设计方案", d["四_实验设计方案"].replace(
+                    "1. 定义 Triple、TSMatrix 和 MAXSIZE。", "定义 Triple、TSMatrix 和 MAXSIZE。")), "R7")
+            no_algo_no = runs_bad(lambda d: d.__setitem__(
+                "四_实验设计方案", d["四_实验设计方案"].replace(
+                    "1. CreateMatrix：", "CreateMatrix：", 1)), "R8")
+            return (cliché, long_sent, dup, no_step_no, no_algo_no)
+        record("阶段54 文风与编号门禁",
+               "「不仅……而且……」触发 R3；超过 100 字触发 R5；重复整句触发 R6；实验步骤缺编号触发 R7；算法描述缺编号触发 R8",
+               "(True, True, True, True, True)", s54)
+
+        # 阶段 55：仓库自带的示例正文是新写法的完整样例，须通过新门禁；旧句式库文件已移除。
+        def s55():
+            import subprocess
+            gate = ROOT / "scripts" / "standard_gate.py"
+            out = tmp / "s55_example.docx"
+            B.build(EXAMPLE, out, BASE)
+            r = subprocess.run([sys.executable, str(gate), str(out)],
+                               capture_output=True, text=True, encoding="utf-8",
+                               errors="replace")
+            example_ok = r.returncode == 0 and "standard_gate=PASS rules=8 failed=0" in r.stdout
+            removed = (not (ROOT / "references" / "phrasebook.json").exists()
+                       and not (ROOT / "scripts" / "render_sections.py").exists())
+            added = ((ROOT / "scripts" / "compose_sections.py").is_file()
+                     and (ROOT / "references" / "style-lexicon.json").is_file())
+            guide = (ROOT / "references" / "writing-guide.md").read_text(encoding="utf-8")
+            no_stale = all(x not in guide for x in ("变体 A", "150–250 字", "小结约 1500 字"))
+            return (example_ok, removed, added, no_stale)
+        record("阶段55 示例与旧句式库清理",
+               "assets/example_data.json 生成的报告通过 rules=8；phrasebook/render_sections 已移除；指南无旧变体/凑字规定",
+               "(True, True, True, True)", s55)
+
         lines = [
-            "# 五十二阶段坏样本覆盖表",
+            "# 五十五阶段坏样本覆盖表",
             "",
             "每次修改脚本或基底后重跑 `python tests/run_checks.py`。",
             "",
@@ -1603,6 +1668,15 @@ print('EMBED_OK')
                   " `check_typography` 必须 FAIL，`apply_typography` 后 PASS。",
                   "- 阶段 36 校验 `--fix-namespace`：把 `pic:*` 改回 `a:*` 的旧文件 validate 必须报错，"
                   "修复后 `retagged = 图片数×6` 且 validate 通过（用于救 1.3.15 及更早的产物）。",
+                  "- 阶段 50 校验 v1.4.1 原文装配：只放标题与作者原句，函数说明与步骤自动编号；"
+                  "旧 `--facts` 入口不再可用。",
+                  "- 阶段 51 校验新门禁：短而具体的正文 PASS，字数只打印 `[info]`；"
+                  "塞入「综上所述」FAIL R3。",
+                  "- 阶段 52 校验多实验分块、步骤逐行从 1 连续编号、flow 原样保留。",
+                  "- 阶段 53 校验装配器拒绝旧的嵌套说法数组、数组 structure_code 与缺键。",
+                  "- 阶段 54 校验空话模板句、超过 100 字的句子、跨节重复整句分别触发 R3/R5/R6；"
+                  "实验步骤、算法描述缺编号分别触发 R7/R8。",
+                  "- 阶段 55 校验仓库示例正文通过 rules=8，旧的 phrasebook/render_sections 与凑字规定已清除。",
                   "- 未验证项：VML 在 Word / WPS 中的目视渲染（本机无 Word COM 通道），",
                   "  需要 100% 保真时用 `--svg` 交用户手动插入。", ""]
         table = "\n".join(lines)

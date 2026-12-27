@@ -1,26 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""实验报告标准硬门禁：不合格就 FAIL（退出码 1）。
+"""实验报告文风与格式门禁（v1.4.1）。
 
-此前 `content_coverage` 只是 WARN，AI 腔词表也不存在。这里把它们变成必须过的关：
+门禁只检查能客观判定的东西，不用字数、段长或步骤条数逼作者凑内容。
 
-  R1 四节四维度  设计思想 / 算法描述 / 实验步骤 / 开发流程 一个都不能少
-  R2 六节五维度  收获 / 心得 / 注意 / 问题 / 建议 至少 2 个
-  R3 AI 腔词表   「综上所述」「值得注意的是」等，命中即 FAIL
-  R4 符号         `·`、emoji、`**` 等 AI 排版符号不得残留
-  R5 句长        最长句 > --max-sentence（默认 150 字）判 FAIL
-  R6 字数        四节正文 < 1200 字或六节 < 1000 字判 FAIL（--min-four/--min-six 可调）
-  R7 设计思想    每个实验 150–250 字
-  R8 实验步骤    每个实验 6–8 条
-  R9 步骤不编号  实验步骤每行不得带 1. / （1） 之类编号
-  R10 算法不编号 算法描述条目不得编号，且须有「存储结构定义：」与 typedef
+  R1 四节四维度  设计思想 / 算法描述 / 实验步骤 / 开发流程
+  R2 六节五标签  收获 / 心得体会 / 注意事项 / 存在问题及解决办法 / 建议
+  R3 空话套话    references/style-lexicon.json 中的字面词与模板句
+  R4 符号         ·、emoji、** 等排版残留
+  R5 句长         最长句 > --max-sentence（默认 100 字）判 FAIL
+  R6 重复句       四、六两节中重复出现的整句（≥16 个非空白字符）
+  R7 步骤编号     实验步骤逐条编号，序号从 1 连续到 n
+  R8 算法编号     算法描述逐条编号，序号从 1 连续到 n，且有「存储结构定义：」与代码
+
+字数、设计思想段长、步骤条数只在末尾作为 advisory 打印，供作者判断是否
+过度展开或过于简略，不参与 PASS/FAIL。
 
 用法::
 
     python standard_gate.py report.docx
-    python standard_gate.py report.docx --max-sentence 100 --min-four 250
+    python standard_gate.py report.docx --max-sentence 120
 """
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -28,17 +30,28 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_report as B  # noqa: E402
 
+LEXICON = Path(__file__).resolve().parent.parent / "references" / "style-lexicon.json"
+
+# 兼容旧代码/文档对这个常量的引用；真正的检测词表在 style-lexicon.json 中扩展。
 AI_TELLS = (
-    "综上所述", "总而言之", "值得注意的是", "值得一提的是", "毫无疑问", "毋庸置疑",
-    "不言而喻", "显而易见", "众所周知", "不容忽视", "举足轻重", "深远影响",
-    "至关重要", "全方位", "有机融合", "赋能", "助力", "深入探讨", "不可或缺",
-    "与此同时", "由此可见", "大幅提升", "全面提升", "在当今", "日益增长",
-    "具有重要的理论意义", "具有重要的现实意义",
+    "综上所述", "总而言之", "值得注意的是", "值得一提的是", "毫无疑问",
+    "由此可见", "具有重要的理论意义", "具有重要的现实意义",
 )
+
 EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27ff\u2b00-\u2bff\ufe0f]")
 
 FOUR_SLOTS = ("设计思想", "算法描述", "实验步骤", "开发流程")
-SIX_SLOTS = ("收获", "心得", "注意", "问题", "建议")
+SIX_LABELS = ("收获：", "心得体会：", "注意事项：", "存在问题及解决办法：", "建议：")
+CODE_HINTS = (";", "{", "}", "#include", "typedef", "int ", "return ", "cout", "cin",
+              "for(", "for (", "while", "void ", "bool ", "MAXSIZE")
+
+
+def _load_lexicon(path=None):
+    data = json.loads(Path(path or LEXICON).read_text(encoding="utf-8-sig"))
+    regexes = []
+    for item in data.get("regexes", []):
+        regexes.append((item["label"], re.compile(item["pattern"])))
+    return tuple(data.get("phrases", [])), regexes
 
 
 def section_body(root, key):
@@ -56,9 +69,12 @@ def section_body(root, key):
 
 
 def _sentences(text):
-    # 按行（段落）先拆，再拆句号——编号步骤每条独立成行时不能算成一句长句
+    # 按行（段落）先拆，再在句号/问号/叹号/分号处断开；步骤逐行写时不会粘成一句。
+    # 开发流程是一行箭头链，不是散文化的句子，不参与句长判定。
     out = []
     for line in text.splitlines():
+        if "→" in line:
+            continue
         out.extend(s.strip() for s in re.split(r"[。！？!?；;]+", line) if s.strip())
     return out
 
@@ -74,26 +90,90 @@ def _four_algos(text):
     return re.findall(r"2\.\s*算法描述\s*\n(.*?)(?=\n\s*3\.\s*实验步骤)", text, re.S)
 
 
-NUM_ITEM = re.compile(r"^\s*(?:\d+\s*[.、]|[（(]\s*\d+\s*[)）])")
+def _lexicon_hits(text, phrases, regexes):
+    hits = [p for p in phrases if p in text]
+    for label, rx in regexes:
+        if rx.search(text):
+            hits.append(label)
+    return hits
 
 
-def run_gate(docx_path, max_sentence=150, min_four=1200, min_six=1000,
-             min_design=150, max_design=250, min_steps=6, max_steps=8, verbose=True):
+def _duplicate_sentences(four, six):
+    """Return repeated complete sentences from the prose (code lines excluded)."""
+    seen = {}
+    dups = []
+    for text in (four, six):
+        for line in text.splitlines():
+            line = line.strip()
+            if not line or any(hint in line for hint in CODE_HINTS):
+                continue
+            for sent in re.split(r"[。！？!?]+", line):
+                norm = re.sub(r"\s+", "", sent)
+                if len(norm) < 16:
+                    continue
+                if norm in seen:
+                    dups.append(sent.strip())
+                else:
+                    seen[norm] = True
+    return dups
+
+
+ITEM_RE = re.compile(r"^\s*(?:(\d+)\s*[.、]|[（(]\s*(\d+)\s*[)）])\s*(.*)$")
+
+
+def _item_number(line):
+    match = ITEM_RE.match(line)
+    if not match:
+        return None
+    return int(match.group(1) or match.group(2))
+
+
+def _numbering_error(lines):
+    if not lines:
+        return "没有可编号的条目"
+    numbers = []
+    for line in lines:
+        number = _item_number(line)
+        if number is None:
+            return "未编号：%s" % line[:28]
+        numbers.append(number)
+    if numbers != list(range(1, len(numbers) + 1)):
+        return "序号为 %s，应为 1..%d" % (", ".join(map(str, numbers)), len(numbers))
+    return ""
+
+
+def _algo_items(block):
+    """Lines after the storage code that describe functions/operations."""
+    lines = [line.strip() for line in block.splitlines() if line.strip()]
+    for i, line in enumerate(lines):
+        if line in ("存储结构定义：", "存储结构："):
+            continue
+        # 代码行不带中文；第一条带中文的说明（可带 1. 前缀）就是算法条目起点。
+        if re.search(r"[\u4e00-\u9fff]", line):
+            return lines[i:]
+    return []
+
+
+def run_gate(docx_path, max_sentence=100, verbose=True, lexicon_path=None):
     root = B.read_xml(docx_path)
     four = section_body(root, "四_实验设计方案")
     six = section_body(root, "六_实验小结")
+    phrases, regexes = _load_lexicon(lexicon_path)
     results = []  # (ok, name, detail)
 
     missing4 = [w for w in FOUR_SLOTS if w not in four]
     results.append((not missing4, "R1 四节四维度",
                     "全部命中" if not missing4 else "缺 " + "、".join(missing4)))
 
-    hit6 = [w for w in SIX_SLOTS if w in six]
-    results.append((len(hit6) >= 2, "R2 六节五维度",
-                    "命中 %d/5：%s" % (len(hit6), "、".join(hit6) or "无")))
+    hit6 = [w for w in SIX_LABELS if w in six]
+    results.append((len(hit6) == len(SIX_LABELS), "R2 六节五标签",
+                    "命中 5/5" if len(hit6) == 5 else
+                    "缺 " + "、".join(w.rstrip("：") for w in SIX_LABELS if w not in hit6)))
 
-    hits = [w for w in AI_TELLS if w in four or w in six]
-    results.append((not hits, "R3 AI 腔词表",
+    hits = _lexicon_hits(four, phrases, regexes) + _lexicon_hits(six, phrases, regexes)
+    # 保留顺序去重
+    hits = list(dict.fromkeys(hits))
+    results.append((not hits, "R3 空话套话",
                     "无" if not hits else "命中 " + "、".join(hits)))
 
     bad_symbols = []
@@ -116,38 +196,41 @@ def run_gate(docx_path, max_sentence=150, min_four=1200, min_six=1000,
                     "最长 %d 字 ≤ %d" % (longest, max_sentence) if longest <= max_sentence
                     else "最长 %d 字 > %d：%s…" % (longest, max_sentence, longest_sent[:40])))
 
-    ok_len = len(four) >= min_four and len(six) >= min_six
-    results.append((ok_len, "R6 字数",
-                    "四 %d / 六 %d 字" % (len(four), len(six))))
+    dups = _duplicate_sentences(four, six)
+    results.append((not dups, "R6 重复句",
+                    "无" if not dups else "重复 %d 处：%s…" % (
+                        len(dups), "；".join(d[:24] for d in dups[:3]))))
 
     designs, steps = _four_parts(four)
-    bad_design = [len(re.sub(r"\s", "", x)) for x in designs
-                  if not (min_design <= len(re.sub(r"\s", "", x)) <= max_design)]
-    results.append((bool(designs) and not bad_design, "R7 设计思想字数",
-                    "各实验 %s 字（要求 %d–%d）" % (
-                        ", ".join(str(len(re.sub(r"\s", "", x))) for x in designs) or "未识别",
-                        min_design, max_design)))
-    counts = [len([l for l in x.splitlines() if l.strip()]) for x in steps]
-    bad_steps = [c for c in counts if not (min_steps <= c <= max_steps)]
-    results.append((bool(steps) and not bad_steps, "R8 实验步骤条数",
-                    "各实验 %s 条（要求 %d–%d）" % (
-                        ", ".join(str(c) for c in counts) or "未识别", min_steps, max_steps)))
-
-    numbered_steps = [i + 1 for i, x in enumerate(steps)
-                      if any(NUM_ITEM.match(l) for l in x.splitlines())]
-    results.append((not numbered_steps, "R9 实验步骤不编号",
-                    "一行一条、无编号" if not numbered_steps
-                    else "第 %s 个实验的步骤带了编号" % ",".join(map(str, numbered_steps))))
+    step_problems = []
+    step_counts = []
+    for i, block in enumerate(steps, 1):
+        lines = [line.strip() for line in block.splitlines() if line.strip()]
+        step_counts.append(len(lines))
+        err = _numbering_error(lines)
+        if err:
+            step_problems.append("第 %d 个实验：%s" % (i, err))
+    results.append((bool(steps) and not step_problems, "R7 实验步骤编号",
+                    "各实验 1..n 编号，共 %s 条" % step_counts
+                    if steps and not step_problems
+                    else "；".join(step_problems) or "未找到实验步骤"))
 
     algos = _four_algos(four)
-    numbered_algos = [i + 1 for i, x in enumerate(algos)
-                      if any(NUM_ITEM.match(l) for l in x.splitlines())]
-    has_struct = bool(algos) and all(
-        ("存储结构定义：" in x or "存储结构：" in x) for x in algos)
-    results.append((bool(algos) and not numbered_algos and has_struct,
-                    "R10 算法描述不编号+存储结构",
-                    "无编号、有存储结构" if (algos and not numbered_algos and has_struct)
-                    else "编号=%s 存储结构=%s" % (numbered_algos or "无", has_struct)))
+    algo_problems = []
+    algo_counts = []
+    for i, block in enumerate(algos, 1):
+        if "存储结构定义：" not in block and "存储结构：" not in block:
+            algo_problems.append("第 %d 个实验缺存储结构定义" % i)
+        items = _algo_items(block)
+        algo_counts.append(len(items))
+        err = _numbering_error(items)
+        if err:
+            algo_problems.append("第 %d 个实验算法描述：%s" % (i, err))
+    results.append((bool(algos) and not algo_problems,
+                    "R8 算法描述编号+存储结构",
+                    "各实验 1..n 编号、有存储结构，共 %s 条" % algo_counts
+                    if algos and not algo_problems
+                    else "；".join(algo_problems) or "未找到算法描述"))
 
     failed = [r for r in results if not r[0]]
     if verbose:
@@ -155,22 +238,26 @@ def run_gate(docx_path, max_sentence=150, min_four=1200, min_six=1000,
               % ("PASS" if not failed else "FAIL", len(results), len(failed)))
         for ok, name, detail in results:
             print("  [%s] %s: %s" % ("PASS" if ok else "FAIL", name, detail))
+        # 以下数字仅供参考，不作 FAIL 条件。
+        design_lens = [len(re.sub(r"\s", "", x)) for x in designs]
+        step_counts = [len([line for line in x.splitlines() if line.strip()]) for x in steps]
+        print("  [info] 字数: 四 %d / 六 %d（不设下限）"
+              % (len(re.sub(r"\s", "", four)), len(re.sub(r"\s", "", six))))
+        print("  [info] 设计思想段长: %s 字；实验步骤: %s 条（均仅参考）"
+              % (", ".join(map(str, design_lens)) or "未识别",
+                 ", ".join(map(str, step_counts)) or "未识别"))
     return not failed
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="实验报告标准硬门禁")
+    ap = argparse.ArgumentParser(description="实验报告文风与格式门禁")
     ap.add_argument("docx")
-    ap.add_argument("--max-sentence", type=int, default=150)
-    ap.add_argument("--min-four", type=int, default=1200)
-    ap.add_argument("--min-six", type=int, default=1000)
-    ap.add_argument("--min-design", type=int, default=150)
-    ap.add_argument("--max-design", type=int, default=250)
-    ap.add_argument("--min-steps", type=int, default=6)
-    ap.add_argument("--max-steps", type=int, default=8)
+    ap.add_argument("--max-sentence", type=int, default=100,
+                    help="最长句字数上限（默认 100）")
+    ap.add_argument("--lexicon", default=None,
+                    help="替换 references/style-lexicon.json 的词表路径")
     args = ap.parse_args(argv)
-    ok = run_gate(args.docx, args.max_sentence, args.min_four, args.min_six,
-                  args.min_design, args.max_design, args.min_steps, args.max_steps)
+    ok = run_gate(args.docx, args.max_sentence, lexicon_path=args.lexicon)
     return 0 if ok else 1
 
 

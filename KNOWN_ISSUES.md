@@ -1,4 +1,15 @@
-# 已知缺陷与未验证项（dsa-lab-report 1.3.34）
+# 已知缺陷与未验证项（dsa-lab-report 1.4.2）
+
+> **1.4.2 示例修订**：删除示例正文里两条虚构的“初版调试问题”，改为如实说明
+> “本次实验未记录到需要单独说明的问题”；写作指南“不编造”的要求不变。
+>
+> **1.4.1 编号变更**：算法描述与实验步骤按用户要求改为逐条编号；`standard_gate.py` 的
+> R7/R8 已反转为缺少编号即 FAIL。详见 `CHANGELOG.md` 1.4.1。
+>
+> **1.4.0 写作口径变更**：`references/phrasebook.json` 句式库与 `scripts/render_sections.py`
+> 随机选句渲染已删除，第四、六节改为作者原文 + `compose_sections.py` 装配；
+> `standard_gate.py` 取消字数/段长/步骤条数硬门槛，改为 8 条硬门禁（详见 `CHANGELOG.md` 1.4.0）。
+> 下文提及 1.3.33 句式库的条目为历史记录，不代表当前实现。
 
 > **1.3.31 新增 · 未验证项**：第 5 步的 `compile_codeblocks.py` / `capture_results.py` 只在
 > Windows + Code::Blocks 17（自带 TDM-GCC 5.1.0）实机冒烟通过；其它 IDE 版本、macOS / Linux

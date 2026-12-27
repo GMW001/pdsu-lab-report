@@ -1,4 +1,4 @@
-# 五十二阶段坏样本覆盖表
+# 五十五阶段坏样本覆盖表
 
 每次修改脚本或基底后重跑 `python tests/run_checks.py`。
 
@@ -53,10 +53,12 @@
 | 阶段47 带后缀标题切段 | 附录写成「实验一 描述（graph.cpp）：」时须切出 2 个源码单元，每段从 #include 开始 | (True, True, True) | (True, True, True) | 通过 |
 | 阶段48 文风档案 | learn 写出 profile + card（含四/六两节）；对同一份报告 check 的 style_match=1.00 PASS | (True, True, True) | (True, True, True) | 通过 |
 | 阶段49 相似度审计 | 同一份报告的副本放进 corpus：须报 max=100.00% 且判定 FAIL、退出码 1 | (True, True) | (True, True) | 通过 |
-| 阶段50 句式库渲染 | 同一 seed 两次结果相同、换 seed 不同；四节含设计思想、六节含收获 | (True, True, True, True) | (True, True, True, True) | 通过 |
-| 阶段51 标准硬门禁 | 渲染出的合规报告在放宽字数门槛后 PASS；默认门槛下不足 1200/400 字须 FAIL R6；六节塞入「综上所述」须 FAIL（R3）且退出码 1 | (True, True, True) | (True, True, True) | 通过 |
-| 阶段52 步骤换行与 flow | procedure 数组渲染成三条独立段落（golden 不编号）；flow 箭头链必须出现在正文里 | (True, True, True) | (True, True, True) | 通过 |
-| 阶段53 structure_code 数组 | structure_code 给 3 种说法时按 seed 选一条 C 代码，绝不能把 list 的 repr 贴进正文 | (True, True, True) | (True, True, True) | 通过 |
+| 阶段50 原文装配 | compose_sections 原样装配 design/structure_code/flow，为 functions 与 procedure 自动补 1..n 编号；六节带五个标签；旧 --facts 入口不再可用 | (True, True, True, True) | (True, True, True, True) | 通过 |
+| 阶段51 文风硬门禁 | 短篇干净正文在 1.4.1 门禁下 PASS（字数只打 info）；追加「综上所述」须 FAIL R3 且退出码 1 | (True, True) | (True, True) | 通过 |
+| 阶段52 多实验分块与原文保真 | 两个实验各有一套四节；procedure 按 1..n 编号、每条独占一行；flow 原样出现 | (True, True, True, True) | (True, True, True, True) | 通过 |
+| 阶段53 装配器拒绝嵌套说法/缺键 | functions 为嵌套数组、structure_code 为数组、缺 design 均须抛 ValueError，不静默取随机项 | (True, True, True) | (True, True, True) | 通过 |
+| 阶段54 文风与编号门禁 | 「不仅……而且……」触发 R3；超过 100 字触发 R5；重复整句触发 R6；实验步骤缺编号触发 R7；算法描述缺编号触发 R8 | (True, True, True, True, True) | (True, True, True, True, True) | 通过 |
+| 阶段55 示例与旧句式库清理 | assets/example_data.json 生成的报告通过 rules=8；phrasebook/render_sections 已移除；指南无旧变体/凑字规定 | (True, True, True, True) | (True, True, True, True) | 通过 |
 
 ## 说明
 
@@ -112,6 +114,12 @@
 - 阶段 34 校验 `--validate`（不依赖基底的独立结构校验）与 `--unpack/--pack` 往返：把 `pic:pic` 改成 `a:pic` 必须被报出，往返后仍是 `[9,2,1]` 且 validate 通过。
 - 阶段 35 校验正文不加粗（b=0）与标题段段前/段后为 0：破坏成加粗 + 自动间距后 `check_typography` 必须 FAIL，`apply_typography` 后 PASS。
 - 阶段 36 校验 `--fix-namespace`：把 `pic:*` 改回 `a:*` 的旧文件 validate 必须报错，修复后 `retagged = 图片数×6` 且 validate 通过（用于救 1.3.15 及更早的产物）。
+- 阶段 50 校验 v1.4.1 原文装配：只放标题与作者原句，函数说明与步骤自动编号；旧 `--facts` 入口不再可用。
+- 阶段 51 校验新门禁：短而具体的正文 PASS，字数只打印 `[info]`；塞入「综上所述」FAIL R3。
+- 阶段 52 校验多实验分块、步骤逐行从 1 连续编号、flow 原样保留。
+- 阶段 53 校验装配器拒绝旧的嵌套说法数组、数组 structure_code 与缺键。
+- 阶段 54 校验空话模板句、超过 100 字的句子、跨节重复整句分别触发 R3/R5/R6；实验步骤、算法描述缺编号分别触发 R7/R8。
+- 阶段 55 校验仓库示例正文通过 rules=8，旧的 phrasebook/render_sections 与凑字规定已清除。
 - 未验证项：VML 在 Word / WPS 中的目视渲染（本机无 Word COM 通道），
   需要 100% 保真时用 `--svg` 交用户手动插入。
 

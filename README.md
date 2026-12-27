@@ -1,25 +1,11 @@
 # 平顶山学院人工智能学院 / 软件学院实验报告助手
 
-> [!IMPORTANT]
-> **本仓库是 `dsa-lab-report` 数据结构实验 1–4 的领域专用实现，也是通用项目的前身。**
-> 需要**任意课程**实验报告、上传新模板、多模板档案、可读字体字号行距确认（宋体 / 小四 / 固定值 20 磅）、同软件运行截图、Word 自动编号或自动审计时，请使用通用项目：
-> **👉 [通用实验报告生成助手（Generic Lab Report Skill）](https://github.com/GMW001/generic-lab-report-skill)**
->
-> 数据结构实验用户仍可继续使用本仓库；新用户建议从通用项目开始。
-
 > 别名：**PDSU 实验报告助手**、**PDSU 实验报告 Skill**。在 GitHub 搜索其中任意一个名字都能找到本仓库。
 >
 > 按学校 Word 模板生成《数据结构与算法》实验报告的 Agent Skill（DSH / Claude Code / Codex / WorkBuddy 通用）。
 > 逐格填充，正文宋体五号、固定 20 磅、段前段后 0 行；代码、附录、流程图一次出齐。
 
-**给 AI 的一句话（通用报告任务请优先用通用项目）**：
-
-```text
-如果任务是任意课程的实验报告、课程设计或上传新模板，请安装通用项目：
-https://github.com/GMW001/generic-lab-report-skill
-```
-
-**给 AI 的一句话安装（仅数据结构实验 1–4 的旧版专用流程）**：
+**给 AI 的一句话安装**（把下面整段复制给任意 Agent）：
 
 ```text
 请把 https://github.com/GMW001/pdsu-lab-report 安装成技能：
@@ -29,24 +15,6 @@ https://github.com/GMW001/generic-lab-report-skill
 
 ---
 
-## 什么是数据结构实验报告？为什么引导到通用项目？
-
-这里的“数据结构实验报告”特指平顶山学院《数据结构与算法》课程实验 1–4 的 Word 报告：按学校模板填写实验目的及要求、实验内容、实验设计方案（设计思想、算法描述、实验步骤、开发流程）、实验结果（源码、真实运行截图）、实验小结（收获、心得、注意事项、问题与解决办法、建议）与附录（源码、流程图）。本仓库的专用格式规范是正文中文宋体 / 西文 Times New Roman / 五号 / 固定值 20 磅等。
-
-本仓库是这套单课程流程的“专用版”：
-
-- 长于数据结构实验 1–4 的一键七阶段流水线、golden 基底逐格一致、Code::Blocks 截图、流程图、句式库与专用回归；
-- 但模板、章节名、字段与规则围绕数据结构课程写死，换其他课程或模板需要另改代码，不适合作为“通用实验报告”的入口。
-
-通用项目 **通用实验报告生成助手（Generic Lab Report Skill，https://github.com/GMW001/generic-lab-report-skill ）** 由本项目抽取、演化而来：
-
-- 可学习任意 Word 模板：结构指纹、候选部分确认、档案复用、多模板档案；
-- 字体 / 字号 / 行距、编号、截图 / 流程图、写作风格都是可确认设置，并按“宋体 / 小四（12pt） / 固定值 20 磅 / 1.5 倍行距”等可读中文回显；
-- 支持 Word 自动编号、通用 DOCX 位置、流程图、同软件运行截图、审计 / 验证与一键 generate；
-- 本仓库的数据结构领域包保留在通用项目的 `domains/pdsu-data-structures/`。
-
-因此：**写数据结构实验 1–4，可继续用本仓库；写其他课程 / 新模板，或需要多模板档案、可读版式确认、同软件运行截图和持续更新的能力，请统一引导到通用项目。**
-
 ## 它做什么
 
 | 阶段 | 产出 |
@@ -55,10 +23,23 @@ https://github.com/GMW001/generic-lab-report-skill
 | ② 生成代码 | 与程序清单一一对应的完整源码 |
 | ③ 实验设计方案（四） | 设计思想 / 算法描述 / 实验步骤 / 开发流程 |
 | ④ 附录（七） | 二级标题 + 源码 + 标准流程图（PNG 嵌入，Word/WPS 都能显示） |
-| ⑤ 实验小结（六） | 收获 / 心得 / 注意事项 / 问题与解决 / 建议 |
-| ⑥ 去痕与校验 | 清符号、查首行、查排版、查结构、查内容覆盖 |
+| ⑤ 实验结果（五） | 各子实验小标题 + 真实运行截图，不编造输出 |
+| ⑥ 实验小结（六） | 收获 / 心得体会 / 注意事项 / 存在问题及解决办法 / 建议 |
+| ⑦ 语言审校与校验 | 查空话套话、重复句、步骤编号、首行、排版与结构 |
 
 产物：可直接提交的 `.docx`，外加 `report_figures/` 里的流程图 PNG / SVG。
+
+## 正文写作（1.4.2）
+
+第四、六节按 `references/writing-guide.md` 直接写成完整的技术叙述，不用句式库拼句，也不靠同义词随机替换凑差异化。写作时以事实为准：
+
+- 只写程序里真实存在的结构、函数、循环和边界；不编造运行结果或调试经历。
+- 语言以技术内容为主语，简洁、客观、可核对；不写“通过本次实验我深刻认识到”“为后续学习奠定基础”一类空话。
+- 不设字数和固定步骤数门槛。宁可少写一句，也不重复解释同一个事实。
+- 写完原文后用 `scripts/compose_sections.py --draft draft.json --out sections.json` 套入标题和段落；装配器不改写句子。
+- 算法描述与实验步骤逐条编号（`1. `、`2. `……）：`draft.json` 里只写条目正文，装配器会自动补齐连续编号。
+
+交稿前运行 `python scripts/standard_gate.py report.docx`：R1–R8 为硬门禁，空话套话词表在 `references/style-lexicon.json`；字数、段长、步骤条数只打印为 `[info]`，不作 FAIL 条件。
 
 ## 快速开始
 
@@ -73,6 +54,9 @@ python "<skill-dir>/scripts/make_report.py" --data data.json --out report.docx
 # 核对
 python "<skill-dir>/scripts/build_report.py" --verify --docx report.docx
 python "<skill-dir>/scripts/build_report.py" --validate --docx report.docx
+
+# 文风与结构门禁
+python "<skill-dir>/scripts/standard_gate.py" report.docx
 ```
 
 `--verify` 的末行必须是 `verdict=PASS`（FAIL 时退出码 1）。
@@ -104,12 +88,12 @@ git clone https://github.com/GMW001/pdsu-lab-report "$env:USERPROFILE\.workbuddy
 ## 目录
 
 ```
-SKILL.md              技能主入口（frontmatter + 六阶段工作流）
+SKILL.md              技能主入口（frontmatter + 七阶段工作流）
 AGENTS.md             Agent 规则与实现坑
 scripts/              make_report.py（推荐入口）、build_report.py、flowchart.py、embed_png.py…
-references/           逐格格式规格、写作指南、附录规范、流程图规范、变体
+references/           逐格格式规格、写作指南、文风词表、附录规范、流程图规范
 assets/               脱敏模板基底 report_base.docx、示例数据、第四节模板
-tests/                39 阶段回归与缺陷审计（维护用）
+tests/                55 阶段回归与缺陷审计（维护用）
 dsh/PLUGIN.md         DSH 安装说明
 CHANGELOG.md          完整变更历史
 ```
